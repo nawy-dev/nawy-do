@@ -20,5 +20,6 @@ export * from './sorting';
 export * from './trash';
 export * from './quickAdd';
 export * from './googleTasks';
+export * from './nawyBackup';
 export * from './ics';
 export * from './quickRepeat';

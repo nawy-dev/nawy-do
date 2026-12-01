@@ -33,6 +33,9 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'trash.confirm': 'Confirm delete',
   'trash.emptyAll': 'Empty trash',
   'trash.confirmAll': 'Confirm empty trash',
+  'backup.nawyHint':
+    'Coming from the old Nawy? Tap “Export intentions” there and choose the file here. Archived intentions arrive in a list called “Nawy archive”.',
+  'backup.nawyArchiveList': 'Nawy archive',
   'backup.googleHint':
     'Coming from Google Tasks? Download your data from Google Takeout and choose Tasks.json: your lists, dates and subtasks come across.',
   'menu.export': 'Export tasks as text',

@@ -53,6 +53,28 @@ describe('بياناتي', () => {
     );
   });
 
+  it('imports a backup from the old Nawy, with its archive as a list', async () => {
+    await open();
+    const record = { status: 'active', starred: false, createdAt: 1, updatedAt: 1 };
+    pick(
+      file(
+        JSON.stringify({
+          app: 'nawy',
+          schemaVersion: 2,
+          tasks: [{ ...record, id: 'a', text: 'نية حالية', sortOrder: 0 }],
+          archive: [{ ...record, id: 'b', text: 'نية مؤرشفة', archivedAt: 2 }],
+          settings: {},
+        }),
+      ),
+    );
+    await screen.findByText(/استوردت 3 من 3/); // two intentions and the archive list
+    const tasks = await listTasks(db);
+    expect(tasks.map((t) => [t.title, t.listId]).sort()).toEqual([
+      ['نية حالية', undefined],
+      ['نية مؤرشفة', 'n-archive'],
+    ]);
+  });
+
   it('refuses a file from another app and changes nothing', async () => {
     await addTask(db, 'x', 'موجودة', 1);
     await open();
