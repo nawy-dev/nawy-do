@@ -103,6 +103,6 @@
 1. **مفتاح الرفع:** `keytool -genkeypair -storetype PKCS12 -keystore upload.p12 -alias upload -keyalg RSA -keysize 2048 -validity 10000` ثم `base64 -w0 upload.p12`. احتفظ بنسخة آمنة.
 2. **أسرار المستودع** (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64` و`ANDROID_KEYSTORE_PASSWORD` و`ANDROID_KEY_ALIAS`. مضافة حاليًا، والبناء الموقّع نجح (بصمة SHA-256 للشهادة تطابق المفتاح).
 3. **حساب مطوّر Play** (25$ مرة). الحساب الشخصي الجديد: اختبار مغلق 12 مختبرًا × 14 يومًا قبل الإنتاج. فعّل Play App Signing عند أول رفع.
-4. **المتجر:** النصوص وإجابات «أمان البيانات» وأذونات تحتاج تبريرًا في [`PLAY_LISTING.md`](PLAY_LISTING.md)؛ الصور في `tools/android/play/`. سياسة الخصوصية: `https://do.nawy.app/privacy.html`.
+4. **المتجر:** النصوص وإجابات «أمان البيانات» وأذونات تحتاج تبريرًا في [`PLAY_LISTING.md`](PLAY_LISTING.md)؛ الصور في `tools/android/play/`. سياسة الخصوصية: `https://todo.nawy.app/privacy.html`.
 5. شغّل `android-release` من Actions ← نزّل `.aab` من Releases (مسودة) ← ارفعه في Play Console.
 6. **للتجربة على هاتفك:** `https://github.com/nawy-dev/nawy-do/releases/download/android-debug/nawy-do-debug.apk`.

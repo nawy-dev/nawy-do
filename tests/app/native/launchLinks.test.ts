@@ -37,7 +37,7 @@ describe('launchFromUrl', () => {
     expect(launchFromUrl('nawydo://new')).toEqual({ newTask: true, shared: undefined });
   });
   it('ignores other links and links with nothing shared', () => {
-    expect(launchFromUrl('https://do.nawy.app/?share_text=x')).toBeNull();
+    expect(launchFromUrl('https://todo.nawy.app/?share_text=x')).toBeNull();
     expect(launchFromUrl('nawydo://share')?.shared).toBeUndefined();
   });
 });
