@@ -29,6 +29,9 @@ export const arMore = {
   'trash.confirm': 'تأكيد الحذف',
   'trash.emptyAll': 'إفراغ السلة',
   'trash.confirmAll': 'تأكيد إفراغ السلة',
+  'backup.nawyHint':
+    'بتنقل من ناوي القديم؟ دوس هناك «صدّر نواياك» واختار الملف هنا. اللي في الأرشيف هيظهر في قائمة «أرشيف ناوي».',
+  'backup.nawyArchiveList': 'أرشيف ناوي',
   'backup.googleHint':
     'بتنقل من Google Tasks؟ نزّل بياناتك من Google Takeout واختار ملف Tasks.json، وهيتحول لنواياك مع قوائمك وتواريخها وخطواتها.',
   'menu.export': 'تصدير المهام كنص',

@@ -51,7 +51,6 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
   const tasks = useTasks(repos.tasks, now, newId, today);
   const trash = useTrash(repos.tasks, repos.lists, now);
   const lists = useLists(repos.lists, now, newId);
-  const backup = useBackup(repos.backup, now);
   const applyUpdate = useSyncExternalStore(updateSignal.subscribe, updateSignal.get);
   const onInstall = useSyncExternalStore(installSignal.subscribe, installSignal.get);
   const [launch] = useState(takeLaunch);
@@ -67,6 +66,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
     setLangState(l);
   };
   const i18n = makeI18n(lang);
+  const backup = useBackup(repos.backup, now, i18n.t('backup.nawyArchiveList'));
   const onAlerts = useAlerts(tasks.tasks, now, today, i18n.t('alerts.title'));
   const exportLog = useExportLog(now);
   const [nudgeLater, setNudgeLater] = useState(false);
