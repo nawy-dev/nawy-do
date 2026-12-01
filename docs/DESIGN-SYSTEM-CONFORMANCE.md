@@ -74,5 +74,5 @@
 | auth والأمان                              | لا حسابات؛ لا أسرار؛ لا `dangerouslySetInnerHTML`؛ لا CDN                                                         |
 | sync/backup/تعارضات                       | نسخ يدوي (تصدير/استيراد/استرجاع نسخ الأمان)؛ دمج بالسجل «الأحدث يفوز» مع tombstones (D-006) جاهز لمزامنة مستقبلية |
 | integrations وAPI                         | لا شيء. (مستقبلًا: Google Drive عبر منفذ، المرحلة G)                                                              |
-| أوامر البناء والاختبار والنشر             | `npm run lint/format:check/test/build/e2e`؛ النشر GitHub Pages من `main` إلى `do.nawy.app`                        |
+| أوامر البناء والاختبار والنشر             | `npm run lint/format:check/test/build/e2e`؛ النشر GitHub Pages من `main` إلى `todo.nawy.app`                      |
 | المخاطر والقيود                           | `KNOWN-LIMITATIONS.md`                                                                                            |
