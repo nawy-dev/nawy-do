@@ -357,6 +357,72 @@ describe('update banner', () => {
     await within(sheet).findByText('خلصانة');
   });
 
+  it('an archived intention leaves every view, shows in the archive and comes back from it', async () => {
+    render(<App db={db} now={now} today={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('هتتأرشف');
+    await addIntention('هتفضل');
+    fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: هتتأرشف' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
+    await waitFor(() => expect(screen.queryByText('هتتأرشف')).toBeNull());
+    expect(screen.getByRole('button', { name: 'تفاصيل: هتفضل' })).toBeTruthy();
+    chooseFromDrawer(/الأرشيف/);
+    const sheet = await screen.findByRole('dialog', { name: 'الأرشيف' });
+    await within(sheet).findByText('هتتأرشف');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'استعادة' }));
+    await waitFor(() => expect(within(sheet).queryByText('هتتأرشف')).toBeNull());
+    expect(within(sheet).getByText('الأرشيف فاضي.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تفاصيل: هتتأرشف' })).toBeTruthy();
+  });
+
+  it('an archived intention is not found by search', async () => {
+    render(<App db={db} now={now} today={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('مخبية');
+    await addIntention('مخبية ظاهرة');
+    fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: مخبية' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
+    await waitFor(() => expect(screen.queryByText('مخبية')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'بحث' }));
+    fireEvent.change(screen.getByLabelText('كلمة البحث'), { target: { value: 'مخبية' } });
+    expect(screen.getByText('مخبية ظاهرة')).toBeTruthy();
+    expect(screen.queryByText('مخبية')).toBeNull();
+  });
+
+  it('«archive completed» puts every finished task in the archive, with no confirmation', async () => {
+    render(<App db={db} now={now} today={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('خلصانة');
+    await addIntention('لسه');
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'إنجاز: خلصانة' }));
+    await screen.findByRole('checkbox', { name: 'إلغاء إنجاز: خلصانة', hidden: true });
+    chooseFromMenu('أرشفة المنجزات');
+    await waitFor(() => expect(screen.queryByText('خلصانة')).toBeNull());
+    expect(screen.getByRole('button', { name: 'تفاصيل: لسه' })).toBeTruthy();
+    chooseFromDrawer(/الأرشيف/);
+    const sheet = await screen.findByRole('dialog', { name: 'الأرشيف' });
+    await within(sheet).findByText('خلصانة');
+    expect(within(sheet).getByText(/منجزة/)).toBeTruthy();
+  });
+
+  it('deleting from the archive sends the intention to the trash', async () => {
+    render(<App db={db} now={now} today={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('للسلة');
+    fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: للسلة' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
+    await waitFor(() => expect(screen.queryByText('للسلة')).toBeNull());
+    chooseFromDrawer(/الأرشيف/);
+    const sheet = await screen.findByRole('dialog', { name: 'الأرشيف' });
+    await within(sheet).findByText('للسلة');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'نقل للسلة: للسلة' }));
+    await waitFor(() => expect(within(sheet).queryByText('للسلة')).toBeNull());
+    fireEvent.click(within(sheet).getByRole('button', { name: 'إغلاق' }));
+    chooseFromDrawer(/سلة المحذوفات/);
+    const trash = await screen.findByRole('dialog', { name: 'سلة المحذوفات' });
+    await within(trash).findByText('للسلة');
+  });
+
   it("smart add: a date and time in the text become the task's due and are not in its title", async () => {
     render(<App db={db} now={now} today={today} />);
     await screen.findByText(/مفيش نوايا/);

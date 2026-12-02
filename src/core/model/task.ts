@@ -191,6 +191,25 @@ export function tombstoneTask(task: Task, now: number): Task {
 
 export const isDeleted = (task: Task): boolean => task.deletedAt !== undefined;
 
+/** In the archive: live (not deleted) and put away. Deleting an archived task moves it to the trash. */
+export const isArchived = (task: Task): boolean =>
+  task.archivedAt !== undefined && task.deletedAt === undefined;
+
+/** Puts a task in the archive. Already archived: unchanged. */
+export function archiveTask(task: Task, now: number): Task {
+  if (task.archivedAt !== undefined) return task;
+  const t = nextUpdatedAt(task.updatedAt, now);
+  return { ...task, archivedAt: t, updatedAt: t };
+}
+
+/** Takes a task out of the archive as it was, stamped newer so it wins every merge. */
+export function unarchiveTask(task: Task, now: number): Task {
+  if (task.archivedAt === undefined) return task;
+  const next: Task = { ...task, updatedAt: nextUpdatedAt(task.updatedAt, now) };
+  delete next.archivedAt;
+  return next;
+}
+
 /** How long a deleted task stays readable in the trash before only its tombstone is kept. */
 export const TRASH_DAYS = 30;
 export const TRASH_TTL_MS = TRASH_DAYS * 24 * 60 * 60 * 1000;

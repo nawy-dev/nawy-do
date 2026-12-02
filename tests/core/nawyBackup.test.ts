@@ -45,7 +45,7 @@ const backup = {
 };
 
 const convert = (raw: unknown) => {
-  const result = nawyToEnvelope(raw, 1000, 'أرشيف ناوي');
+  const result = nawyToEnvelope(raw, 1000);
   if (!result.ok) throw new Error(result.error);
   return result.value;
 };
@@ -59,11 +59,11 @@ describe('importing the old Nawy', () => {
     expect(isNawyBackup({ app: 'nawy-do', tasks: [], lists: [] })).toBe(false);
     expect(isNawyBackup({ app: 'nawy', data: { notes: [] } })).toBe(false);
     expect(isNawyBackup([])).toBe(false);
-    expect(nawyToEnvelope({ app: 'other' }, 1, 'x')).toEqual({ ok: false, error: 'not-nawy' });
+    expect(nawyToEnvelope({ app: 'other' }, 1)).toEqual({ ok: false, error: 'not-nawy' });
   });
 
   it('refuses a file from a newer old app rather than guessing', () => {
-    expect(nawyToEnvelope({ ...backup, schemaVersion: 3 }, 1, 'x')).toEqual({
+    expect(nawyToEnvelope({ ...backup, schemaVersion: 3 }, 1)).toEqual({
       ok: false,
       error: 'newer-version',
     });
@@ -78,7 +78,7 @@ describe('importing the old Nawy', () => {
   it('keeps the order, the star, the state and the times', () => {
     const tasks = byId(backup);
     const shown = [...tasks.values()]
-      .filter((t) => t.listId === undefined)
+      .filter((t) => t.archivedAt === undefined)
       .sort((a, b) => b.sortOrder - a.sortOrder)
       .map((t) => t.id);
     expect(shown).toEqual(['n-first', 'n-second', 'n-done', 'n-long']);
@@ -101,20 +101,24 @@ describe('importing the old Nawy', () => {
     expect(task?.notes).toBe(huge);
   });
 
-  it('puts the archive in its own list, newest first, keeping each state, never in the trash', () => {
+  it('puts the archive in the archive, newest first, keeping each state, never in the trash', () => {
     const envelope = convert(backup);
-    expect(envelope.lists).toEqual([
-      expect.objectContaining({ id: 'n-archive', name: 'أرشيف ناوي' }),
-    ]);
+    expect(envelope.lists).toEqual([]);
     const archived = envelope.tasks
-      .filter((t) => t.listId === 'n-archive')
-      .sort((a, b) => b.sortOrder - a.sortOrder);
-    expect(archived.map((t) => [t.id, t.status])).toEqual([
-      ['n-old', 'open'],
-      ['n-older', 'done'],
+      .filter((t) => t.archivedAt !== undefined)
+      .sort((a, b) => (b.archivedAt ?? 0) - (a.archivedAt ?? 0));
+    expect(archived.map((t) => [t.id, t.status, t.archivedAt])).toEqual([
+      ['n-old', 'open', 500],
+      ['n-older', 'done', 250],
     ]);
+    expect(archived.every((t) => t.listId === undefined)).toBe(true);
     expect(envelope.tasks.every((t) => t.deletedAt === undefined)).toBe(true);
-    expect(convert({ ...backup, archive: [] }).lists).toEqual([]);
+    expect(envelope.tasks.filter((t) => t.archivedAt === undefined)).toHaveLength(4);
+  });
+
+  it('an archived record without archivedAt is still archived, stamped with its last change', () => {
+    const task = byId({ ...backup, tasks: [], archive: [record('z', 'x', { updatedAt: 70 })] });
+    expect(task.get('n-z')).toMatchObject({ archivedAt: 101, updatedAt: 101 });
   });
 
   it('merges a second import instead of duplicating, and never undoes a later change', () => {
@@ -126,9 +130,27 @@ describe('importing the old Nawy', () => {
     );
     const again = mergeRecords(edited, convert(backup).tasks);
     expect(again.find((t) => t.id === 'n-first')?.title).toBe('اتعدلت هنا');
+  });
 
-    const renamed = once.lists.map((l) => ({ ...l, name: 'قديم', updatedAt: 900 }));
-    expect(mergeRecords(renamed, convert(backup).lists)[0]?.name).toBe('قديم');
+  it('a record restored from the archive here is not put back by a second import', () => {
+    const once = convert(backup);
+    const restored = once.tasks.map((t) => {
+      if (t.id !== 'n-old') return t;
+      const back = { ...t, updatedAt: 900 };
+      delete back.archivedAt;
+      return back;
+    });
+    const again = mergeRecords(restored, convert(backup).tasks);
+    expect(again.find((t) => t.id === 'n-old')?.archivedAt).toBeUndefined();
+  });
+
+  it('beats the copy an earlier version of this import left in a list', () => {
+    const old = { ...convert(backup).tasks.find((t) => t.id === 'n-old')! };
+    delete old.archivedAt;
+    const listed = { ...old, listId: 'n-archive', updatedAt: 500 };
+    const merged = mergeRecords([listed], convert(backup).tasks);
+    expect(merged.find((t) => t.id === 'n-old')?.archivedAt).toBe(500);
+    expect(merged.find((t) => t.id === 'n-old')?.listId).toBeUndefined();
   });
 
   it('keeps one copy of a record found in both stores: the later one', () => {
@@ -138,7 +160,7 @@ describe('importing the old Nawy', () => {
       archive: [record('x', 'نية', { archivedAt: 400, updatedAt: 400 })],
     });
     expect([...tasks.keys()]).toEqual(['n-x']);
-    expect(tasks.get('n-x')?.listId).toBe('n-archive');
+    expect(tasks.get('n-x')?.archivedAt).toBe(400);
   });
 
   it('gives a record without an id the same id every time, and tolerates junk', () => {

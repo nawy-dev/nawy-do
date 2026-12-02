@@ -55,6 +55,11 @@ export interface Task {
   createdAt: number;
   updatedAt: number;
   doneAt?: number;
+  /**
+   * Set when put in the archive (ADR 0052): kept as it is but out of every view, until it is taken
+   * back. Independent of `status`: an archived task may be done or still open.
+   */
+  archivedAt?: number;
   /** Set when deleted (D-006). In the trash the content is kept; a compacted tombstone has none. */
   deletedAt?: number;
 }

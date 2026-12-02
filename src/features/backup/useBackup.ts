@@ -12,11 +12,11 @@ import type { BackupRepository, SafetyCopy } from '@/core/ports';
  * A file from the old Nawy or from Google Tasks (Takeout) becomes this app's backup text; anything
  * else passes through. Null: an old-Nawy file newer than the converter knows, refused not guessed.
  */
-function adapt(text: string, at: number, archiveName: string): string | null {
+function adapt(text: string, at: number): string | null {
   try {
     const raw: unknown = JSON.parse(text);
     if (isNawyBackup(raw)) {
-      const converted = nawyToEnvelope(raw, at, archiveName);
+      const converted = nawyToEnvelope(raw, at);
       return converted.ok ? JSON.stringify(converted.value) : null;
     }
     if (!isGoogleTasks(raw)) return text;
@@ -65,15 +65,8 @@ const info = (s: SafetyCopy): SnapshotInfo => ({
   kind: s.kind,
 });
 
-/**
- * Export, import and the pre-upgrade safety copies. `now` is injected (D-005); `nawyArchiveName` is
- * what the old Nawy's archive is called when it is imported (D-050).
- */
-export function useBackup(
-  repo: BackupRepository,
-  now: () => number,
-  nawyArchiveName: string,
-): BackupApi {
+/** Export, import and the pre-upgrade safety copies. `now` is injected (D-005). */
+export function useBackup(repo: BackupRepository, now: () => number): BackupApi {
   const [snapshots, setSnapshots] = useState<SnapshotInfo[]>([]);
   const [copies, setCopies] = useState<SafetyCopy[]>([]);
   const [outcome, setOutcome] = useState<BackupOutcome | null>(null);
@@ -103,7 +96,7 @@ export function useBackup(
     async (text: string, restored: boolean) => {
       if (text.length > MAX_FILE_CHARS) return setOutcome({ kind: 'error', code: 'too-big' });
       try {
-        const adapted = adapt(text, now(), nawyArchiveName);
+        const adapted = adapt(text, now());
         if (adapted === null) return setOutcome({ kind: 'error', code: 'newer-version' });
         const result = await repo.import(adapted, { now: now() });
         if (!result.ok) return setOutcome({ kind: 'error', code: result.error.code });
@@ -117,7 +110,7 @@ export function useBackup(
         setOutcome({ kind: 'error', code: 'failed' });
       }
     },
-    [repo, now, nawyArchiveName],
+    [repo, now],
   );
 
   const importText = useCallback((text: string) => run(text, false), [run]);

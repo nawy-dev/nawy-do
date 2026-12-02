@@ -48,6 +48,8 @@ export const EditIcon = () => <EditSvg />;
 export const CopyIcon = () => <CopySvg />;
 export const RepeatIcon = () => <RepeatSvg />;
 export const ChecklistIcon = () => <ChecklistSvg />;
+// No Material «archive» file could be fetched here: the checklist glyph stands in for now.
+export const ArchiveIcon = () => <ChecklistSvg />;
 export const BellIcon = () => <BellSvg />;
 export const DuplicateIcon = () => <DuplicateSvg />;
 export const ShareIcon = () => <ShareSvg />;

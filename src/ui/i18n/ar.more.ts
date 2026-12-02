@@ -30,8 +30,19 @@ export const arMore = {
   'trash.emptyAll': 'إفراغ السلة',
   'trash.confirmAll': 'تأكيد إفراغ السلة',
   'backup.nawyHint':
-    'بتنقل من ناوي القديم؟ دوس هناك «صدّر نواياك» واختار الملف هنا. اللي في الأرشيف هيظهر في قائمة «أرشيف ناوي».',
-  'backup.nawyArchiveList': 'أرشيف ناوي',
+    'بتنقل من ناوي القديم؟ دوس هناك «صدّر نواياك» واختار الملف هنا. اللي في الأرشيف هيروح لـ«الأرشيف» في القائمة الجانبية.',
+  'card.archive': 'أرشفة',
+  'menu.archive': 'الأرشيف',
+  'menu.archiveDone': 'أرشفة المنجزات',
+  'archive.title': 'الأرشيف',
+  'archive.hint':
+    'النوايا اللي حطيتها في الأرشيف مش بتظهر في أي قائمة ولا في البحث، وبتفضل هنا لحد ما تستعيدها أو تحذفها.',
+  'archive.empty': 'الأرشيف فاضي.',
+  'archive.today': 'اتأرشفت النهارده',
+  'archive.ago': 'اتأرشفت من {days} يوم',
+  'archive.done': 'منجزة',
+  'archive.restore': 'استعادة',
+  'archive.deleteOne': 'نقل للسلة: {name}',
   'backup.googleHint':
     'بتنقل من Google Tasks؟ نزّل بياناتك من Google Takeout واختار ملف Tasks.json، وهيتحول لنواياك مع قوائمك وتواريخها وخطواتها.',
   'menu.export': 'تصدير المهام كنص',

@@ -1,18 +1,15 @@
 import { err, ok, type Result } from './result';
 import { APP_ID, SCHEMA_VERSION, type Envelope } from './envelope';
-import { MAX_LIST_NAME, type Task, type TaskList } from './types';
+import type { Task } from './types';
 
 // The old Nawy app's backup file (nawy.app) → this app's backup envelope. Pure: the caller supplies
-// `now` and the name of the archive list. Ids are derived from the old ones, so importing again
-// merges instead of duplicating. The old archive becomes a list of its own and never the trash,
-// which empties after TRASH_DAYS. Whether an intention was achieved is kept as it was. Not carried
-// over: the pinned intention of the day and the settings (D-050).
+// `now`. Ids are derived from the old ones, so importing again merges instead of duplicating. The
+// old archive goes to this app's archive (`archivedAt`), never the trash, which empties after
+// TRASH_DAYS. Whether an intention was achieved is kept as it was. Not carried over: the pinned
+// intention of the day and the settings (ADR 0050, 0052).
 
 /** The newest old-app file format this converter understands. */
 const NAWY_SCHEMA_VERSION = 2;
-const ARCHIVE_LIST_ID = 'n-archive';
-/** Later than any time-based `sortOrder`, so the archive stays below the person's own lists. */
-const ARCHIVE_LIST_ORDER = 9_000_000_000_000;
 const MAX_TITLE = 1000;
 const MAX_NOTES = 20_000;
 
@@ -42,25 +39,28 @@ function hash(text: string): string {
   return h.toString(36);
 }
 
-function convert(item: Obj, index: number, listId: string | undefined): Task | undefined {
+function convert(item: Obj, index: number, archived: boolean): Task | undefined {
   const text = typeof item['text'] === 'string' ? item['text'].trim() : '';
   if (text === '') return undefined; // the old app ignores these too
   const stamps = ['updatedAt', 'modifiedAt', 'achievedAt', 'archivedAt', 'createdAt'].map(
     (key) => positive(item[key]) ?? 0,
   );
   // The old app's own rule: the latest stamp is the last change. With none it is 0, so importing
-  // again never overrides an edit made here.
-  const updatedAt = Math.max(...stamps);
+  // again never overrides an edit made here. An archived record is one tick newer: the first
+  // version of this import put the archive in a list, and on a re-import the record with
+  // `archivedAt` must beat that one.
+  const updatedAt = Math.max(...stamps) + (archived ? 1 : 0);
   const createdAt = positive(item['createdAt']) ?? updatedAt;
   const own = item['id'];
   const oldId = typeof own === 'string' && own !== '' ? own : `${createdAt}-${hash(text)}`;
   const done = item['status'] === 'achieved';
-  // The old app shows the smallest sortOrder first, this one the largest. Its archive is shown
-  // newest first.
+  // The old app shows the smallest sortOrder first, this one the largest. A restored archived
+  // task lands on top, like a new one.
   const order = item['sortOrder'];
   const position = typeof order === 'number' && Number.isFinite(order) ? order : index;
+  const archivedAt = positive(item['archivedAt']) ?? updatedAt;
   // `0 -` rather than a leading minus: it never produces -0.
-  const sortOrder = listId ? (positive(item['archivedAt']) ?? updatedAt) : 0 - position * 1000;
+  const sortOrder = archived ? archivedAt : 0 - position * 1000;
 
   const firstLine = (text.split('\n', 1)[0] ?? '').trim();
   const title = firstLine.slice(0, MAX_TITLE);
@@ -76,7 +76,7 @@ function convert(item: Obj, index: number, listId: string | undefined): Task | u
   // The title is one line here: a longer intention keeps its whole text in the notes.
   if (title !== text) task.notes = text.slice(0, MAX_NOTES);
   if (done) task.doneAt = positive(item['achievedAt']) ?? updatedAt;
-  if (listId) task.listId = listId;
+  if (archived) task.archivedAt = archivedAt;
   return task;
 }
 
@@ -84,7 +84,6 @@ function convert(item: Obj, index: number, listId: string | undefined): Task | u
 export function nawyToEnvelope(
   raw: unknown,
   now: number,
-  archiveName: string,
 ): Result<Envelope, 'not-nawy' | 'newer-version'> {
   if (!isObj(raw) || !isNawyBackup(raw)) return err('not-nawy');
   if (Number(raw['schemaVersion'] ?? raw['version']) > NAWY_SCHEMA_VERSION) {
@@ -92,32 +91,24 @@ export function nawyToEnvelope(
   }
 
   const byId = new Map<string, Task>();
-  const collect = (items: unknown, listId: string | undefined) => {
+  const collect = (items: unknown, archived: boolean) => {
     const records = Array.isArray(items) ? items.filter(isObj) : [];
     for (const [index, item] of records.entries()) {
-      const task = convert(item, index, listId);
+      const task = convert(item, index, archived);
       if (!task) continue;
       // The same record in both stores: the later change is the truth.
       const other = byId.get(task.id);
       if (!other || task.updatedAt > other.updatedAt) byId.set(task.id, task);
     }
   };
-  collect(raw['tasks'], undefined);
-  collect(raw['archive'], ARCHIVE_LIST_ID);
-  const tasks = [...byId.values()];
+  collect(raw['tasks'], false);
+  collect(raw['archive'], true);
 
-  // Stamped as old as can be, so a rename or a delete made here survives the next import.
-  const lists: TaskList[] = tasks.some((t) => t.listId === ARCHIVE_LIST_ID)
-    ? [
-        {
-          id: ARCHIVE_LIST_ID,
-          name: archiveName.slice(0, MAX_LIST_NAME),
-          sortOrder: ARCHIVE_LIST_ORDER,
-          createdAt: 0,
-          updatedAt: 0,
-        },
-      ]
-    : [];
-
-  return ok({ app: APP_ID, schemaVersion: SCHEMA_VERSION, exportedAt: now, tasks, lists });
+  return ok({
+    app: APP_ID,
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: now,
+    tasks: [...byId.values()],
+    lists: [],
+  });
 }

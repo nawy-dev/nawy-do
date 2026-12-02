@@ -13,7 +13,7 @@ import { AddButton, AddSheet, TaskList as Tasks } from '../tasks';
 import '../styles/index.css';
 import { ClearDoneSheet } from './ClearDoneSheet';
 import { Drawer } from './Drawer';
-import { BackupSheet, ExportSheet, TrashSheet } from './lazySheets';
+import { ArchiveSheet, BackupSheet, ExportSheet, TrashSheet } from './lazySheets';
 import { RemovedToast } from './RemovedToast';
 import { InputBar } from './InputBar';
 import { Notices } from './Notices';
@@ -25,7 +25,7 @@ import type { TasksScreenProps } from './types';
 import { usePageSwipe } from './usePageSwipe';
 import { useScreenState } from './useScreenState';
 
-export type { DataProps, TasksScreenProps, TrashProps } from './types';
+export type { ArchiveProps, DataProps, TasksScreenProps, TrashProps } from './types';
 
 /** The whole screen as a function of its props: easy to test and to preview without a database. */
 export function TasksScreen(p: TasksScreenProps) {
@@ -68,6 +68,7 @@ export function TasksScreen(p: TasksScreenProps) {
         onSearch={ui.toggleSearch}
         onSelect={ui.toggleSelecting}
         onClearDone={doneIds.length > 0 ? () => ui.setClearIds(doneIds) : undefined}
+        onArchiveDone={doneIds.length > 0 ? () => p.onArchive(doneIds) : undefined}
         onExport={visible.length > 0 ? () => ui.setExportOpen(true) : undefined}
         sort={
           isSortable(selection) && !ui.searching ? { mode: p.sort, onChange: p.onSort } : undefined
@@ -151,6 +152,8 @@ export function TasksScreen(p: TasksScreenProps) {
           onClose={() => ui.setMenuOpen(false)}
           offers={p.offers}
           onData={openData}
+          onArchive={() => ui.setArchiveOpen(true)}
+          archiveCount={p.archive.items.length}
           onTrash={() => ui.setTrashOpen(true)}
           trashCount={p.trash.items.length}
         />
@@ -172,6 +175,7 @@ export function TasksScreen(p: TasksScreenProps) {
           newId={p.newId}
           onSave={(patch) => p.onSave(editing, patch)}
           onRemove={() => p.onRemove(editing)}
+          onArchive={() => p.onArchive([editing.id])}
           onDuplicate={() => p.onDuplicate(editing)}
           onClose={p.onClose}
           onCopy={p.onCopy}
@@ -190,6 +194,15 @@ export function TasksScreen(p: TasksScreenProps) {
         onMove={p.onMoveList}
       />
       <Suspense fallback={null}>
+        {ui.archiveOpen && (
+          <ArchiveSheet
+            items={p.archive.items}
+            now={p.archive.now}
+            onRestore={p.archive.onRestore}
+            onDelete={p.archive.onDelete}
+            onClose={() => ui.setArchiveOpen(false)}
+          />
+        )}
         {ui.trashOpen && (
           <TrashSheet
             items={p.trash.items}

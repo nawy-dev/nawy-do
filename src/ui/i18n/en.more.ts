@@ -34,8 +34,19 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'trash.emptyAll': 'Empty trash',
   'trash.confirmAll': 'Confirm empty trash',
   'backup.nawyHint':
-    'Coming from the old Nawy? Tap “Export intentions” there and choose the file here. Archived intentions arrive in a list called “Nawy archive”.',
-  'backup.nawyArchiveList': 'Nawy archive',
+    'Coming from the old Nawy? Tap “Export intentions” there and choose the file here. Archived intentions arrive in “Archive” in the side menu.',
+  'card.archive': 'Archive',
+  'menu.archive': 'Archive',
+  'menu.archiveDone': 'Archive completed',
+  'archive.title': 'Archive',
+  'archive.hint':
+    'Archived tasks show in no list and no search. They stay here until you restore or delete them.',
+  'archive.empty': 'The archive is empty.',
+  'archive.today': 'Archived today',
+  'archive.ago': 'Archived {days} days ago',
+  'archive.done': 'completed',
+  'archive.restore': 'Restore',
+  'archive.deleteOne': 'Move to trash: {name}',
   'backup.googleHint':
     'Coming from Google Tasks? Download your data from Google Takeout and choose Tasks.json: your lists, dates and subtasks come across.',
   'menu.export': 'Export tasks as text',

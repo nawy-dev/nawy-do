@@ -9,13 +9,14 @@ import {
   restoreRemovedList,
   saveListOrder,
 } from './lists';
-import { watchLists, watchTasks, watchTrash, watchTrashedLists } from './live';
+import { watchArchive, watchLists, watchTasks, watchTrash, watchTrashedLists } from './live';
 import { purgeTombstones } from './purge';
 import type { NawyDoDb } from './schema';
 import { snapshotDaily } from './autosnapshot';
 import { listSnapshots, snapshotKind } from './snapshot';
 import {
   addTask,
+  archiveTasksByIds,
   completeTaskById,
   completeTasksByIds,
   removeTasksByIds,
@@ -27,6 +28,7 @@ import {
   reopenTaskById,
   restoreRemoved,
   saveOrder,
+  unarchiveTasksByIds,
 } from './store';
 
 /** The IndexedDB (Dexie) adapter for the storage ports. The only thing that knows `NawyDoDb`. */
@@ -44,6 +46,9 @@ export function createDexieRepositories(db: NawyDoDb): Repositories {
       moveToList: (ids, listId, now) => moveTasksToList(db, ids, listId, now),
       completeMany: (ids, now, today) => completeTasksByIds(db, ids, now, today),
       removeMany: (ids, now) => removeTasksByIds(db, ids, now),
+      watchArchive: (onChange, onError) => watchArchive(db, onChange, onError),
+      archiveMany: (ids, now) => archiveTasksByIds(db, ids, now),
+      unarchiveMany: (ids, now) => unarchiveTasksByIds(db, ids, now),
       watchTrash: (onChange, onError) => watchTrash(db, onChange, onError),
       restoreFromTrash: (id, now) => restoreFromTrash(db, id, now),
       deleteForever: (ids, now) => deleteForever(db, ids, now),

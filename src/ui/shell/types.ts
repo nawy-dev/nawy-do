@@ -38,9 +38,21 @@ export interface TrashProps {
   listsFull: boolean;
 }
 
+/** The archive sheet: tasks put away on purpose, out of every view and out of search. */
+export interface ArchiveProps {
+  /** Newest first. */
+  items: Task[];
+  /** The current time, for «archived N days ago». */
+  now: number;
+  onRestore: (ids: string[]) => void;
+  /** To the trash (restorable for 30 days), not gone for good. */
+  onDelete: (ids: string[]) => void;
+}
+
 export interface TasksScreenProps {
   data: DataProps;
   trash: TrashProps;
+  archive: ArchiveProps;
   /** Set when it is time to ask for a backup; «خُد نسخة» opens «بياناتي», «بعدين» hides it. */
   /** Overdue and due-today counts to flag when the app opens; «اعرضها» goes to «اليوم». */
   dueNotice?: { overdue: number; today: number; onShow: () => void; onLater: () => void };
@@ -79,6 +91,8 @@ export interface TasksScreenProps {
   onMoveMany: (ids: string[], listId: string | undefined) => void;
   onCompleteMany: (ids: string[]) => void;
   onRemoveMany: (ids: string[]) => void;
+  /** Puts the tasks in the archive. */
+  onArchive: (ids: string[]) => void;
   onClose: () => void;
   /** Copies text to the clipboard; resolves to whether it worked. */
   onCopy: (text: string) => Promise<boolean>;

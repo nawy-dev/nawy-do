@@ -4,7 +4,7 @@ import Dexie from 'dexie';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
-import { addTask, createDb, listTasks, SNAPSHOT_DB_NAME, type NawyDoDb } from '@/data';
+import { addTask, createDb, listArchive, listTasks, SNAPSHOT_DB_NAME, type NawyDoDb } from '@/data';
 
 let db: NawyDoDb;
 let n = 0;
@@ -53,7 +53,7 @@ describe('بياناتي', () => {
     );
   });
 
-  it('imports a backup from the old Nawy, with its archive as a list', async () => {
+  it('imports a backup from the old Nawy, with its archive in the archive', async () => {
     await open();
     const record = { status: 'active', starred: false, createdAt: 1, updatedAt: 1 };
     pick(
@@ -67,12 +67,10 @@ describe('بياناتي', () => {
         }),
       ),
     );
-    await screen.findByText(/استوردت 3 من 3/); // two intentions and the archive list
-    const tasks = await listTasks(db);
-    expect(tasks.map((t) => [t.title, t.listId]).sort()).toEqual([
-      ['نية حالية', undefined],
-      ['نية مؤرشفة', 'n-archive'],
-    ]);
+    await screen.findByText(/استوردت 2 من 2/);
+    // The archived one is not among the live tasks; it is in the archive.
+    expect((await listTasks(db)).map((t) => t.title)).toEqual(['نية حالية']);
+    expect((await listArchive(db)).map((t) => t.title)).toEqual(['نية مؤرشفة']);
   });
 
   it('refuses a file from another app and changes nothing', async () => {
