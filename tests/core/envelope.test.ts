@@ -41,8 +41,17 @@ describe('envelope', () => {
   it('upgrades a version-10 file: tasks without archivedAt stay out of the archive', () => {
     const v10 = { app: 'nawy-do', schemaVersion: 10, exportedAt: 1, tasks: [t], lists: [] };
     const r = parseEnvelope(text(v10));
-    expect(r.ok && r.value.schemaVersion).toBe(11);
+    expect(r.ok && r.value.schemaVersion).toBe(12);
     expect(r.ok && r.value.tasks).toEqual([t]);
+  });
+
+  it('keeps intendedOn through a round trip, and rejects a bad date', () => {
+    const pinned = { ...t, intendedOn: '2026-12-02' };
+    const r = parseEnvelope(text(buildEnvelope([pinned], [], 5)));
+    expect(r.ok && r.value.tasks).toEqual([pinned]);
+    const bad = (intendedOn: unknown) => parseTask({ ...t, intendedOn });
+    expect(bad('2026-02-31')).toEqual({ ok: false, error: 'intendedOn' });
+    expect(bad(5)).toEqual({ ok: false, error: 'intendedOn' });
   });
 
   it('keeps archivedAt through a round trip', () => {
@@ -56,7 +65,7 @@ describe('envelope', () => {
     expect(parseEnvelope('{')).toEqual({ ok: false, error: { code: 'not-json' } });
     const wrong = parseEnvelope(text({ ...base, app: 'nawy-today' }));
     expect(!wrong.ok && wrong.error.code).toBe('wrong-app');
-    const newer = parseEnvelope(text({ ...base, schemaVersion: 12 }));
+    const newer = parseEnvelope(text({ ...base, schemaVersion: 13 }));
     expect(!newer.ok && newer.error.code).toBe('newer-version');
     const bad = parseEnvelope(text({ ...base, tasks: [{ ...t, status: 'zzz' }] }));
     expect(!bad.ok && bad.error).toEqual({ code: 'invalid-record', index: 0, reason: 'status' });
@@ -97,7 +106,7 @@ describe('envelope with lists (version 2)', () => {
   it('upgrades a real version-1 file with the shipped migration (no lists, tasks kept)', () => {
     const v1 = { app: 'nawy-do', schemaVersion: 1, exportedAt: 1, tasks: [t] };
     const r = parseEnvelope(text(v1));
-    expect(r.ok && r.value.schemaVersion).toBe(11);
+    expect(r.ok && r.value.schemaVersion).toBe(12);
     expect(r.ok && r.value.tasks).toEqual([t]);
     expect(r.ok && r.value.lists).toEqual([]);
   });

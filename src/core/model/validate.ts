@@ -129,6 +129,12 @@ export function parseTask(raw: unknown): Result<Task, string> {
     if (!isTime(r['doneAt'])) return err('doneAt');
     task.doneAt = r['doneAt'];
   }
+  if (r['intendedOn'] !== undefined) {
+    if (typeof r['intendedOn'] !== 'string' || !isCivilDate(r['intendedOn'])) {
+      return err('intendedOn');
+    }
+    task.intendedOn = r['intendedOn'];
+  }
   if (r['archivedAt'] !== undefined) {
     if (!isTime(r['archivedAt'])) return err('archivedAt');
     task.archivedAt = r['archivedAt'];

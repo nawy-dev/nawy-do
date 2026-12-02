@@ -13,10 +13,12 @@ export const selectedListId = (s: Selection | 'search'): string | undefined =>
 
 /**
  * «اليوم»: open tasks due today or overdue, and what was due today and is already done (so the
- * day's progress stays visible; older done tasks do not clutter it).
+ * day's progress stays visible; older done tasks do not clutter it), and the task pinned as the
+ * day's intention, whatever its date.
  */
 const isForToday = (today: string) => (t: Task) =>
-  t.due !== undefined && (t.status === 'open' ? t.due <= today : t.due === today);
+  t.intendedOn === today ||
+  (t.due !== undefined && (t.status === 'open' ? t.due <= today : t.due === today));
 
 /** The tasks a selection shows (before grouping into open/done or by date). */
 export function tasksIn(
@@ -55,9 +57,10 @@ export function countsFor(
   today: string,
 ): Counts {
   const open = tasks.filter((t) => t.status === 'open' && t.deletedAt === undefined);
+  const dueNow = (t: Task) => t.intendedOn === today || (t.due !== undefined && t.due <= today);
   const counts: Counts = {
     main: 0,
-    today: open.filter((t) => t.due !== undefined && t.due <= today).length,
+    today: open.filter(dueNow).length,
     starred: open.filter((t) => t.starred).length,
     scheduled: open.filter((t) => t.due !== undefined).length,
     lists: {},

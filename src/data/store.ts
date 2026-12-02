@@ -5,6 +5,8 @@ import {
   isArchived,
   isDeleted,
   mergeTask,
+  pinIntention,
+  unpinIntention,
   type OrderChange,
   reopenTask,
   restoreTask,
@@ -230,3 +232,30 @@ export const archiveTasksByIds = (db: NawyDoDb, ids: readonly string[], now: num
 /** Takes the given tasks out of the archive, back where they were. */
 export const unarchiveTasksByIds = (db: NawyDoDb, ids: readonly string[], now: number) =>
   changeMany(db, ids, (t) => unarchiveTask(t, now));
+
+/**
+ * Pins a task as the intention of `day` (one per day: whoever held it is unpinned), or unpins it
+ * when `day` is undefined. One transaction, so two pins never exist.
+ */
+export async function setIntentionById(
+  db: NawyDoDb,
+  id: string,
+  day: string | undefined,
+  now: number,
+): Promise<boolean> {
+  return db.transaction('rw', db.tasks, async () => {
+    const current = await db.tasks.get(id);
+    if (!current || isDeleted(current) || isArchived(current)) return false;
+    if (day === undefined) {
+      await db.tasks.put(unpinIntention(current, now));
+      return true;
+    }
+    for (const other of await db.tasks.toArray()) {
+      if (other.id !== id && other.intendedOn === day && !isDeleted(other)) {
+        await db.tasks.put(unpinIntention(other, now));
+      }
+    }
+    await db.tasks.put(pinIntention(current, day, now));
+    return true;
+  });
+}

@@ -205,6 +205,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
         onCompleteMany={(ids) => void tasks.completeMany(ids)}
         onRemoveMany={(ids) => void tasks.removeMany(ids)}
         onArchive={(ids) => void archive.archive(ids)}
+        onIntention={(t, on) => void tasks.setIntention(t, on)}
         onClose={() => setOpenId(null)}
         onCopy={copyText}
         onCalendar={(t) => {

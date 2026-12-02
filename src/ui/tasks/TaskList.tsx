@@ -3,6 +3,7 @@ import {
   canReorder,
   groupScheduled,
   groupTasks,
+  intentionOf,
   isSortable,
   sortOpen,
   type SortMode,
@@ -114,12 +115,20 @@ export function TaskList({
   };
 
   if (view === 'scheduled' || view === 'today') {
-    const g = groupScheduled(tasks, today);
-    if (g.overdue.length + g.today.length + g.upcoming.length === 0) {
+    // «نية اليوم» sits on top on its own, and is not repeated in the groups below it.
+    const pinned = view === 'today' ? intentionOf(tasks, today) : undefined;
+    const g = groupScheduled(pinned ? tasks.filter((x) => x.id !== pinned.id) : tasks, today);
+    if (!pinned && g.overdue.length + g.today.length + g.upcoming.length === 0) {
       return card(<Empty kind="inbox" text={t(`empty.${view}`)} />);
     }
     return card(
       <>
+        {pinned && (
+          <section className="intention">
+            <h2>{t('group.intention')}</h2>
+            {rows([pinned], t('group.intention'))}
+          </section>
+        )}
         {g.overdue.length > 0 && (
           <section>
             <h2>{t('group.overdue')}</h2>

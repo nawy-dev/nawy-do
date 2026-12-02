@@ -5,7 +5,7 @@ import { parseList, parseTask } from './validate';
 // The export/backup file format (D-008). Every parse goes through here.
 export const APP_ID = 'nawy-do';
 /** Bump when the format changes, and add a step to MIGRATIONS for the previous version. */
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 export const MAX_RECORDS = 100_000;
 
 export interface Envelope {
@@ -53,6 +53,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   9: (envelope) => envelope,
   // 10 → 11: a task may be archived (`archivedAt`, optional); nothing to convert.
   10: (envelope) => envelope,
+  // 11 → 12: a task may be pinned as the intention of a day (`intendedOn`, optional); nothing to convert.
+  11: (envelope) => envelope,
 };
 
 export interface EnvelopeOptions {

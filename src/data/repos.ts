@@ -17,6 +17,7 @@ import { listSnapshots, snapshotKind } from './snapshot';
 import {
   addTask,
   archiveTasksByIds,
+  setIntentionById,
   completeTaskById,
   completeTasksByIds,
   removeTasksByIds,
@@ -47,6 +48,7 @@ export function createDexieRepositories(db: NawyDoDb): Repositories {
       completeMany: (ids, now, today) => completeTasksByIds(db, ids, now, today),
       removeMany: (ids, now) => removeTasksByIds(db, ids, now),
       watchArchive: (onChange, onError) => watchArchive(db, onChange, onError),
+      setIntention: (id, day, now) => setIntentionById(db, id, day, now),
       archiveMany: (ids, now) => archiveTasksByIds(db, ids, now),
       unarchiveMany: (ids, now) => unarchiveTasksByIds(db, ids, now),
       watchTrash: (onChange, onError) => watchTrash(db, onChange, onError),

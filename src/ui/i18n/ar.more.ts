@@ -32,6 +32,9 @@ export const arMore = {
   'backup.nawyHint':
     'بتنقل من ناوي القديم؟ دوس هناك «صدّر نواياك» واختار الملف هنا. اللي في الأرشيف هيروح لـ«الأرشيف» في القائمة الجانبية.',
   'card.archive': 'أرشفة',
+  'card.intention': 'نية اليوم',
+  'card.intentionOff': 'إلغاء نية اليوم',
+  'group.intention': 'نية اليوم',
   'menu.archive': 'الأرشيف',
   'menu.archiveDone': 'أرشفة المنجزات',
   'archive.title': 'الأرشيف',
