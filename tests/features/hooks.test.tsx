@@ -187,7 +187,7 @@ describe('useBackup on the ports', () => {
   it('exports and imports through the repository, refusing a foreign file', async () => {
     const repos = createMemoryRepositories();
     await repos.tasks.add('t1', 'نية', 5);
-    const { result } = renderHook(() => useBackup(repos.backup, now, 'أرشيف ناوي'));
+    const { result } = renderHook(() => useBackup(repos.backup, now));
     let text = '';
     await act(async () => {
       text = await result.current.exportJson();

@@ -1,8 +1,10 @@
 import {
+  archiveTask,
   cleanListName,
   completeTask,
   createList,
   createTask,
+  isArchived,
   isDeleted,
   liveLists,
   MAX_LISTS,
@@ -17,6 +19,7 @@ import {
   trashList,
   untrashList,
   isTrashedList,
+  unarchiveTask,
   untrashTask,
   isTrashed,
   tombstoneTask,
@@ -52,7 +55,7 @@ export function createMemoryRepositories(): Repositories & {
 
   const liveTasks = () =>
     [...tasks.values()]
-      .filter((t) => !isDeleted(t))
+      .filter((t) => !isDeleted(t) && !isArchived(t))
       .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
   const watchOf =
     <T>(subs: Set<() => void>, read: () => T[]): Watch<T> =>
@@ -95,6 +98,13 @@ export function createMemoryRepositories(): Repositories & {
     dump: () => ({ tasks: [...tasks.values()], lists: [...lists.values()] }),
     tasks: {
       watch: watchOf(taskSubs, liveTasks),
+      watchArchive: watchOf(taskSubs, () =>
+        [...tasks.values()]
+          .filter(isArchived)
+          .sort((a, b) => (b.archivedAt ?? 0) - (a.archivedAt ?? 0) || a.id.localeCompare(b.id)),
+      ),
+      archiveMany: (ids, now) => changeMany(ids, (t) => archiveTask(t, now)),
+      unarchiveMany: (ids, now) => changeMany(ids, (t) => unarchiveTask(t, now)),
       add: async (id, title, now, options = {}) => {
         const t = createTask(id, title, now);
         if (options.listId) t.listId = options.listId;

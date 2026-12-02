@@ -1,6 +1,8 @@
 import {
+  archiveTask,
   completeTask,
   createTask,
+  isArchived,
   isDeleted,
   mergeTask,
   type OrderChange,
@@ -8,6 +10,7 @@ import {
   restoreTask,
   trashTask,
   tombstoneTask,
+  unarchiveTask,
   untrashTask,
   isTrashed,
   updateTask,
@@ -17,12 +20,23 @@ import {
 import type { NewTaskOptions } from '@/core/ports';
 import type { NawyDoDb } from './schema';
 
-/** Live (not deleted) tasks, in display order. */
+/**
+ * Live tasks the views work on, in display order: neither deleted nor archived. Everything built on
+ * this (the views, counts, search, reminders) therefore leaves the archive out without knowing it.
+ */
 export async function listTasks(db: NawyDoDb): Promise<Task[]> {
   const all = await db.tasks.toArray();
   return all
-    .filter((t) => !isDeleted(t))
+    .filter((t) => !isDeleted(t) && !isArchived(t))
     .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
+}
+
+/** The archive: live archived tasks, the most recently archived first. */
+export async function listArchive(db: NawyDoDb): Promise<Task[]> {
+  const all = await db.tasks.toArray();
+  return all
+    .filter(isArchived)
+    .sort((a, b) => (b.archivedAt ?? 0) - (a.archivedAt ?? 0) || a.id.localeCompare(b.id));
 }
 
 /** Every record including tombstones: what an export or a sync needs. */
@@ -208,3 +222,11 @@ export const completeTasksByIds = (
   now: number,
   today: string,
 ) => changeMany(db, ids, (t) => (t.status === 'open' ? completeTask(t, now, today) : t));
+
+/** Puts the given tasks in the archive (the ones already there or deleted are skipped). */
+export const archiveTasksByIds = (db: NawyDoDb, ids: readonly string[], now: number) =>
+  changeMany(db, ids, (t) => archiveTask(t, now));
+
+/** Takes the given tasks out of the archive, back where they were. */
+export const unarchiveTasksByIds = (db: NawyDoDb, ids: readonly string[], now: number) =>
+  changeMany(db, ids, (t) => unarchiveTask(t, now));

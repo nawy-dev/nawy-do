@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { repeatLabel } from '../i18n/repeatLabel';
 import { formatDue, formatTime } from '../i18n/format';
 import {
+  ArchiveIcon,
   CalendarIcon,
   CloseIcon,
   CopyIcon,
@@ -28,6 +29,7 @@ interface Props {
   onEdit: () => void;
   onRemove: () => void;
   onDuplicate: () => void;
+  onArchive: () => void;
   onClose: () => void;
   /** Copies text to the clipboard; resolves to whether it worked. */
   onCopy: (text: string) => Promise<boolean>;
@@ -49,6 +51,7 @@ export function TaskCard({
   onEdit,
   onRemove,
   onDuplicate,
+  onArchive,
   onClose,
   onCopy,
   onCalendar,
@@ -174,6 +177,10 @@ export function TaskCard({
               {t('card.share')}
             </button>
           )}
+          <button type="button" onClick={onArchive}>
+            <ArchiveIcon />
+            {t('card.archive')}
+          </button>
           <button type="button" className="danger" onClick={() => setConfirming(true)}>
             <TrashIcon />
             {t('card.delete')}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useI18n, LANGS, type Lang } from '../i18n';
 import {
+  ArchiveIcon,
   BellIcon,
   CloseIcon,
   DataIcon,
@@ -17,6 +18,9 @@ import { useFocusTrap } from '../sheet/useFocusTrap';
 interface Props {
   onClose: () => void;
   onData: () => void;
+  onArchive: () => void;
+  /** How many tasks the archive holds. */
+  archiveCount: number;
   onTrash: () => void;
   /** How many deleted tasks the trash holds. */
   trashCount: number;
@@ -66,7 +70,15 @@ function Segmented<V extends string>(p: {
 const NAMES: Record<Lang, string> = { ar: 'العربية', en: 'English' };
 
 /** The side menu: settings and data (the lists themselves are the tabs). */
-export function Drawer({ onClose, onData, onTrash, trashCount, offers }: Props) {
+export function Drawer({
+  onClose,
+  onData,
+  onArchive,
+  archiveCount,
+  onTrash,
+  trashCount,
+  offers,
+}: Props) {
   const { t, num, lang, setLang } = useI18n();
   const [theme, setThemeState] = useState(loadTheme);
   useBackClose(onClose);
@@ -127,6 +139,11 @@ export function Drawer({ onClose, onData, onTrash, trashCount, offers }: Props) 
         <button type="button" className="drawer-item" onClick={pick(onData)}>
           <DataIcon />
           {t('menu.data')}
+        </button>
+        <button type="button" className="drawer-item" onClick={pick(onArchive)}>
+          <ArchiveIcon />
+          {t('menu.archive')}
+          {archiveCount > 0 && <span className="drawer-count">{num(archiveCount)}</span>}
         </button>
         <button type="button" className="drawer-item" onClick={pick(onTrash)}>
           <TrashIcon />

@@ -13,6 +13,7 @@ export function useScreenState(startAdding = false, addRequest = 0) {
   const [sheet, setSheet] = useState<ListSheetState>(null);
   const [dataOpen, setDataOpen] = useState(false);
   const [trashOpen, setTrashOpen] = useState(false);
+  const [archiveOpen, setArchiveOpen] = useState(false);
   /** The finished tasks waiting for «delete all completed» to be confirmed. */
   const [clearIds, setClearIds] = useState<string[] | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
@@ -38,6 +39,8 @@ export function useScreenState(startAdding = false, addRequest = 0) {
     clearIds,
     setClearIds,
     setTrashOpen,
+    archiveOpen,
+    setArchiveOpen,
     exportOpen,
     setExportOpen,
     adding,

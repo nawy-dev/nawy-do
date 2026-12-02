@@ -10,6 +10,7 @@ interface Props {
   onSave: (patch: TaskPatch) => void;
   onRemove: () => void;
   onDuplicate: () => void;
+  onArchive: () => void;
   onClose: () => void;
   onCopy: (text: string) => Promise<boolean>;
   onCalendar: () => void;
@@ -41,6 +42,10 @@ export function TaskSheets(p: Props) {
       onSave={p.onSave}
       onEdit={() => setEditing(true)}
       onRemove={remove}
+      onArchive={() => {
+        p.onArchive();
+        p.onClose();
+      }}
       onDuplicate={() => {
         p.onDuplicate();
         p.onClose();

@@ -39,7 +39,7 @@ export type Watch<T> = (
 ) => () => void;
 
 export interface TaskRepository {
-  /** Live (not deleted) tasks, in display order. */
+  /** Live tasks, in display order: not deleted and not archived. */
   watch: Watch<Task>;
   add(id: string, title: string, now: number, options?: NewTaskOptions): Promise<Task>;
   edit(id: string, patch: TaskPatch, now: number): Promise<Task | undefined>;
@@ -56,6 +56,12 @@ export interface TaskRepository {
   completeMany(ids: readonly string[], now: number, today: string): Promise<number>;
   /** Moves the given tasks to the trash; returns how many were moved. */
   removeMany(ids: readonly string[], now: number): Promise<number>;
+  /** The archive: tasks put away, the most recently archived first. They are not in `watch`. */
+  watchArchive: Watch<Task>;
+  /** Puts tasks in the archive; returns how many changed. */
+  archiveMany(ids: readonly string[], now: number): Promise<number>;
+  /** Takes tasks out of the archive, back where they were; returns how many changed. */
+  unarchiveMany(ids: readonly string[], now: number): Promise<number>;
   /** The trash: deleted tasks whose content is still kept, newest deletion first. */
   watchTrash: Watch<Task>;
   /** Takes a task out of the trash; does nothing if it is not there. */

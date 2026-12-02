@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   completeTask,
+  archiveTask,
   createTask,
   duplicateOptions,
+  isArchived,
   isDeleted,
   nextUpdatedAt,
   reopenTask,
   tombstoneTask,
+  trashTask,
+  unarchiveTask,
   updateTask,
 } from '@/core/model';
 
@@ -80,5 +84,36 @@ describe('repeatEvery', () => {
     expect(updateTask(a, { repeatEvery: 1 }, 3).repeatEvery).toBeUndefined();
     expect(updateTask(a, { repeat: '' }, 3).repeatEvery).toBeUndefined();
     expect(updateTask(a, { repeat: 'workdays' }, 3).repeatEvery).toBeUndefined();
+  });
+
+  describe('archive', () => {
+    it('archives a task: stamped, kept as it was, and archiving twice changes nothing', () => {
+      const t = completeTask(createTask('a', 'x', 100), 150, '2026-11-03');
+      const a = archiveTask(t, 200);
+      expect(a).toMatchObject({ status: 'done', archivedAt: 200, updatedAt: 200, doneAt: 150 });
+      expect(isArchived(a)).toBe(true);
+      expect(archiveTask(a, 300)).toBe(a);
+    });
+
+    it('the stamp is strictly newer than the last change, even with an earlier clock', () => {
+      const a = archiveTask(createTask('a', 'x', 500), 100);
+      expect(a.updatedAt).toBe(501);
+      expect(a.archivedAt).toBe(501);
+    });
+
+    it('restores a task as it was, leaving no archivedAt behind', () => {
+      const t = createTask('a', 'x', 100);
+      const back = unarchiveTask(archiveTask(t, 200), 300);
+      expect(back).toEqual({ ...t, updatedAt: 300 });
+      expect('archivedAt' in back).toBe(false);
+      expect(isArchived(back)).toBe(false);
+      expect(unarchiveTask(t, 400)).toBe(t);
+    });
+
+    it('a deleted task is not in the archive, but keeps its place for when it is restored', () => {
+      const trashed = trashTask(archiveTask(createTask('a', 'x', 100), 200), 300);
+      expect(isArchived(trashed)).toBe(false);
+      expect(trashed.archivedAt).toBe(200);
+    });
   });
 });

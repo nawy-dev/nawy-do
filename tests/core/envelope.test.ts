@@ -25,6 +25,8 @@ describe('parseTask', () => {
     [{ ...t, due: '2026-02-31' }, 'due'],
     [{ ...t, updatedAt: -1 }, 'updatedAt'],
     [{ ...t, title: 5 }, 'title'],
+    [{ ...t, archivedAt: 'x' }, 'archivedAt'],
+    [{ ...t, archivedAt: -5 }, 'archivedAt'],
   ])('rejects %j', (raw, field) => {
     const r = parseTask(raw);
     expect(!r.ok && r.error).toBe(field);
@@ -36,12 +38,25 @@ describe('envelope', () => {
     const r = parseEnvelope(text(buildEnvelope([t], [], 5)));
     expect(r.ok && r.value.tasks).toEqual([t]);
   });
+  it('upgrades a version-10 file: tasks without archivedAt stay out of the archive', () => {
+    const v10 = { app: 'nawy-do', schemaVersion: 10, exportedAt: 1, tasks: [t], lists: [] };
+    const r = parseEnvelope(text(v10));
+    expect(r.ok && r.value.schemaVersion).toBe(11);
+    expect(r.ok && r.value.tasks).toEqual([t]);
+  });
+
+  it('keeps archivedAt through a round trip', () => {
+    const archived = { ...t, archivedAt: 150 };
+    const r = parseEnvelope(text(buildEnvelope([archived], [], 5)));
+    expect(r.ok && r.value.tasks).toEqual([archived]);
+  });
+
   it('rejects non-JSON, other apps, newer versions, bad records and duplicates', () => {
     const base = buildEnvelope([t], [], 5);
     expect(parseEnvelope('{')).toEqual({ ok: false, error: { code: 'not-json' } });
     const wrong = parseEnvelope(text({ ...base, app: 'nawy-today' }));
     expect(!wrong.ok && wrong.error.code).toBe('wrong-app');
-    const newer = parseEnvelope(text({ ...base, schemaVersion: 11 }));
+    const newer = parseEnvelope(text({ ...base, schemaVersion: 12 }));
     expect(!newer.ok && newer.error.code).toBe('newer-version');
     const bad = parseEnvelope(text({ ...base, tasks: [{ ...t, status: 'zzz' }] }));
     expect(!bad.ok && bad.error).toEqual({ code: 'invalid-record', index: 0, reason: 'status' });
@@ -82,7 +97,7 @@ describe('envelope with lists (version 2)', () => {
   it('upgrades a real version-1 file with the shipped migration (no lists, tasks kept)', () => {
     const v1 = { app: 'nawy-do', schemaVersion: 1, exportedAt: 1, tasks: [t] };
     const r = parseEnvelope(text(v1));
-    expect(r.ok && r.value.schemaVersion).toBe(10);
+    expect(r.ok && r.value.schemaVersion).toBe(11);
     expect(r.ok && r.value.tasks).toEqual([t]);
     expect(r.ok && r.value.lists).toEqual([]);
   });
