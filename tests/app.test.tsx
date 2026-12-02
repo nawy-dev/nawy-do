@@ -423,6 +423,23 @@ describe('update banner', () => {
     await within(trash).findByText('للسلة');
   });
 
+  it('the intention of the day sits on top of «اليوم» without a date, and is gone the next day', async () => {
+    let day = '2026-10-27';
+    const { rerender } = render(<App db={db} now={now} today={() => day} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('نية بدون تاريخ');
+    await addIntention('نية تانية');
+    fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: نية بدون تاريخ' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'نية اليوم' }));
+    fireEvent.click(screen.getByRole('button', { name: 'اليوم' }));
+    const heading = await screen.findByRole('heading', { name: 'نية اليوم' });
+    expect(within(heading.closest('section')!).getByText('نية بدون تاريخ')).toBeTruthy();
+    expect(screen.queryByText('نية تانية')).toBeNull();
+    day = '2026-10-28';
+    rerender(<App db={db} now={now} today={() => day} />);
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'نية اليوم' })).toBeNull());
+  });
+
   it("smart add: a date and time in the text become the task's due and are not in its title", async () => {
     render(<App db={db} now={now} today={today} />);
     await screen.findByText(/مفيش نوايا/);

@@ -160,6 +160,7 @@ export function completeTask(task: Task, now: number, today: string): Task {
     // The last occurrence: the series is over, so it finishes like any other task.
     if (seriesEnds(task, due)) return { ...task, status: 'done', doneAt: t, updatedAt: t };
     const next: Task = { ...task, due, updatedAt: t };
+    delete next.intendedOn; // the occurrence is done: the pin was for it
     if (task.repeatTimes !== undefined) next.repeatTimes = task.repeatTimes - 1;
     if (task.steps) next.steps = task.steps.map((s) => ({ ...s, done: false }));
     return next;

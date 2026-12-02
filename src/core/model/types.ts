@@ -60,6 +60,11 @@ export interface Task {
    * back. Independent of `status`: an archived task may be done or still open.
    */
   archivedAt?: number;
+  /**
+   * The day (civil date) this task is pinned as «نية اليوم» (ADR 0053). Only that day: the next
+   * day it is just a task again, and nothing needs clearing. One task per day is pinned.
+   */
+  intendedOn?: string;
   /** Set when deleted (D-006). In the trash the content is kept; a compacted tombstone has none. */
   deletedAt?: number;
 }

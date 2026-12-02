@@ -56,6 +56,11 @@ export interface TaskRepository {
   completeMany(ids: readonly string[], now: number, today: string): Promise<number>;
   /** Moves the given tasks to the trash; returns how many were moved. */
   removeMany(ids: readonly string[], now: number): Promise<number>;
+  /**
+   * Pins the task as the intention of `day`, unpinning the day's previous one; `undefined` unpins
+   * it. False when the task is missing, deleted or archived.
+   */
+  setIntention(id: string, day: string | undefined, now: number): Promise<boolean>;
   /** The archive: tasks put away, the most recently archived first. They are not in `watch`. */
   watchArchive: Watch<Task>;
   /** Puts tasks in the archive; returns how many changed. */

@@ -15,6 +15,7 @@ import {
   RepeatIcon,
   ShareIcon,
   StarIcon,
+  TodayIcon,
   TrashIcon,
 } from '../primitives';
 import { Sheet } from '../sheet';
@@ -30,6 +31,8 @@ interface Props {
   onRemove: () => void;
   onDuplicate: () => void;
   onArchive: () => void;
+  /** Pins the task as today's intention, or unpins it when it already is. */
+  onIntention: () => void;
   onClose: () => void;
   /** Copies text to the clipboard; resolves to whether it worked. */
   onCopy: (text: string) => Promise<boolean>;
@@ -52,6 +55,7 @@ export function TaskCard({
   onRemove,
   onDuplicate,
   onArchive,
+  onIntention,
   onClose,
   onCopy,
   onCalendar,
@@ -175,6 +179,12 @@ export function TaskCard({
             <button type="button" onClick={() => void onShare(task.title, text())}>
               <ShareIcon />
               {t('card.share')}
+            </button>
+          )}
+          {task.status === 'open' && (
+            <button type="button" onClick={onIntention}>
+              <TodayIcon />
+              {t(task.intendedOn === today ? 'card.intentionOff' : 'card.intention')}
             </button>
           )}
           <button type="button" onClick={onArchive}>

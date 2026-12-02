@@ -5,6 +5,8 @@ import {
   createList,
   createTask,
   isArchived,
+  pinIntention,
+  unpinIntention,
   isDeleted,
   liveLists,
   MAX_LISTS,
@@ -103,6 +105,21 @@ export function createMemoryRepositories(): Repositories & {
           .filter(isArchived)
           .sort((a, b) => (b.archivedAt ?? 0) - (a.archivedAt ?? 0) || a.id.localeCompare(b.id)),
       ),
+      setIntention: async (id, day, now) => {
+        const current = tasks.get(id);
+        if (!current || isDeleted(current) || isArchived(current)) return false;
+        if (day === undefined) {
+          putTask(unpinIntention(current, now));
+          return true;
+        }
+        for (const other of [...tasks.values()]) {
+          if (other.id !== id && other.intendedOn === day && !isDeleted(other)) {
+            putTask(unpinIntention(other, now));
+          }
+        }
+        putTask(pinIntention(current, day, now));
+        return true;
+      },
       archiveMany: (ids, now) => changeMany(ids, (t) => archiveTask(t, now)),
       unarchiveMany: (ids, now) => changeMany(ids, (t) => unarchiveTask(t, now)),
       add: async (id, title, now, options = {}) => {

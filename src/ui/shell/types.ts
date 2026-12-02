@@ -93,6 +93,8 @@ export interface TasksScreenProps {
   onRemoveMany: (ids: string[]) => void;
   /** Puts the tasks in the archive. */
   onArchive: (ids: string[]) => void;
+  /** Pins the task as today's intention (`on`), or unpins it. */
+  onIntention: (t: Task, on: boolean) => void;
   onClose: () => void;
   /** Copies text to the clipboard; resolves to whether it worked. */
   onCopy: (text: string) => Promise<boolean>;

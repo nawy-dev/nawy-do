@@ -177,6 +177,7 @@ export function TasksScreen(p: TasksScreenProps) {
           onSave={(patch) => p.onSave(editing, patch)}
           onRemove={() => p.onRemove(editing)}
           onArchive={() => p.onArchive([editing.id])}
+          onIntention={() => p.onIntention(editing, editing.intendedOn !== p.today)}
           onDuplicate={() => p.onDuplicate(editing)}
           onClose={p.onClose}
           onCopy={p.onCopy}

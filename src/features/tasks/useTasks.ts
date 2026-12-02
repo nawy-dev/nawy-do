@@ -28,6 +28,8 @@ export interface TasksApi {
   /** Moves many tasks to the trash at once (no undo toast: the trash is the way back). */
   removeMany: (ids: readonly string[]) => Promise<void>;
   remove: (task: Task) => Promise<void>;
+  /** Pins the task as today's intention (replacing the one there), or unpins it. */
+  setIntention: (task: Task, on: boolean) => Promise<void>;
   undoRemove: () => Promise<void>;
   dismissUndo: () => void;
 }
@@ -144,6 +146,13 @@ export function useTasks(
     [repo, now, guard],
   );
 
+  const setIntention = useCallback(
+    async (task: Task, on: boolean) => {
+      await guard(() => repo.setIntention(task.id, on ? today() : undefined, now()));
+    },
+    [repo, now, today, guard],
+  );
+
   const undoRemove = useCallback(async () => {
     const task = removedStack[removedStack.length - 1];
     if (!task) return;
@@ -168,6 +177,7 @@ export function useTasks(
     completeMany,
     removeMany,
     remove,
+    setIntention,
     undoRemove,
     dismissUndo,
   };
