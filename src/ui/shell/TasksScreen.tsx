@@ -13,8 +13,9 @@ import { AddButton, AddSheet, TaskList as Tasks } from '../tasks';
 import '../styles/index.css';
 import { ClearDoneSheet } from './ClearDoneSheet';
 import { Drawer } from './Drawer';
-import { ArchiveSheet, BackupSheet, ExportSheet, TrashSheet } from './lazySheets';
+import { ExportSheet } from './lazySheets';
 import { RemovedToast } from './RemovedToast';
+import { StorageSheets } from './StorageSheets';
 import { InputBar } from './InputBar';
 import { Notices } from './Notices';
 import { TaskSheets } from './TaskSheets';
@@ -194,26 +195,7 @@ export function TasksScreen(p: TasksScreenProps) {
         onMove={p.onMoveList}
       />
       <Suspense fallback={null}>
-        {ui.archiveOpen && (
-          <ArchiveSheet
-            items={p.archive.items}
-            now={p.archive.now}
-            onRestore={p.archive.onRestore}
-            onDelete={p.archive.onDelete}
-            onClose={() => ui.setArchiveOpen(false)}
-          />
-        )}
-        {ui.trashOpen && (
-          <TrashSheet
-            items={p.trash.items}
-            now={p.trash.now}
-            listsFull={p.trash.listsFull}
-            onRestore={p.trash.onRestore}
-            onDelete={p.trash.onDelete}
-            onClose={() => ui.setTrashOpen(false)}
-          />
-        )}
-        {ui.dataOpen && <BackupSheet {...p.data} onClose={() => ui.setDataOpen(false)} />}
+        <StorageSheets p={p} ui={ui} />
         {ui.clearIds && (
           <ClearDoneSheet
             count={ui.clearIds.length}
