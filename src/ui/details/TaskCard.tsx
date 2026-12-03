@@ -27,12 +27,15 @@ import {
 } from '../primitives';
 import { Sheet } from '../sheet';
 import { ConfirmDelete } from './ConfirmDelete';
+import { SnoozeRow } from './SnoozeRow';
 import { taskText } from './taskText';
 
 interface Props {
   task: Task;
   lists: TaskList[];
   today: string;
+  /** The time of day now (`HH:MM`): what «snooze» counts from. */
+  nowTime: string;
   onSave: (patch: TaskPatch) => void;
   onEdit: () => void;
   onRemove: () => void;
@@ -67,6 +70,7 @@ export function TaskCard({
   task,
   lists,
   today,
+  nowTime,
   onSave,
   onEdit,
   onRemove,
@@ -130,6 +134,8 @@ export function TaskCard({
           )}
         </div>
       )}
+
+      <SnoozeRow task={task} today={today} nowTime={nowTime} onSave={onSave} />
 
       {task.notes && (
         <p className="card-notes" data-selectable>

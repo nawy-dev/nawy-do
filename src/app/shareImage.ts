@@ -3,7 +3,7 @@ import { downloadBlob, shareBlobFile } from './files';
 import { isNativeApp } from './native/env';
 import { shareNativeImage } from './native/share';
 
-// The picture of an intention (ADR 0054): drawn on a canvas in the colours of the theme on screen,
+// The picture of an intention (ADR 0056): drawn on a canvas in the colours of the theme on screen,
 // then handed to the system share sheet, or saved as a PNG where there is none.
 
 const W = 1080;

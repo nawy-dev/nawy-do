@@ -449,6 +449,29 @@ if (!posted || held === 0) {
 }
 log('OK: the phone rang the reminder');
 
+// Tapping the alert must open that task's card, from a closed app (ADR 0055). The shade is open:
+// find the alert's text on screen and tap it, as a finger would.
+adb('shell uiautomator dump /sdcard/ui.xml');
+const ui = adb('shell cat /sdcard/ui.xml');
+const node = [
+  ...ui.matchAll(/text="([^"]*Emulator test[^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g),
+][0];
+if (!node) {
+  log('FAILED: the reminder text was not found in the shade');
+  process.exit(1);
+}
+const [, , x1, y1, x2, y2] = node.map(Number);
+adb(`shell input tap ${Math.round((x1 + x2) / 2)} ${Math.round((y1 + y2) / 2)}`);
+const tapped = await waitForPage(
+  `!!document.querySelector('.sheet .card-title')?.innerText.includes('Emulator test')`,
+);
+shot('notification-tap');
+log('tapping the alert opened the task card:', tapped);
+if (!tapped) {
+  log('FAILED: tapping the reminder did not open the task');
+  process.exit(1);
+}
+
 // Cold start (the process was ended above): a share, then the icon shortcut, must each start the app
 // and not be lost. `check` is evaluated in the page once it is up.
 async function coldStart(args, check) {
@@ -456,6 +479,10 @@ async function coldStart(args, check) {
   adb(`shell am force-stop ${PKG}`);
   await sleep(1000);
   adb(`shell am start -n ${PKG}/.MainActivity ${args}`);
+  return waitForPage(check);
+}
+// Attaches to the app's page as soon as it is up and evaluates `check` until it is true.
+async function waitForPage(check) {
   for (let i = 0; i < 12; i += 1) {
     await sleep(2500);
     try {

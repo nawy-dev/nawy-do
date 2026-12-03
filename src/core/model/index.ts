@@ -25,3 +25,4 @@ export * from './googleTasks';
 export * from './nawyBackup';
 export * from './ics';
 export * from './quickRepeat';
+export * from './snooze';

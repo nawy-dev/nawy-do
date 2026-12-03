@@ -17,12 +17,13 @@ import { useArchive, useTasks, useTrash } from '@/features/tasks';
 import { I18nProvider, makeI18n, type Lang } from '@/ui/i18n';
 import { shareCardOf } from '@/ui/details';
 import { TasksScreen } from '@/ui/shell';
-import { formatWhen, systemClock, systemToday, utcStamp } from './clock';
+import { formatWhen, systemClock, systemToday, timeOfMs, utcStamp } from './clock';
 import { downloadBackup, shareBackup } from './backupFiles';
 import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
 import { installSignal } from './install';
 import { useNativeLaunch } from './native/useNativeLaunch';
+import { useNotificationTaps } from './native/notificationTaps';
 import { useAlerts } from './useAlerts';
 import { newId } from './ids';
 import { loadLang, loadSort, saveLang, saveSort } from './prefs';
@@ -89,6 +90,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
     void add(launch.shared);
   }, [launch, add]);
   const newRequests = useNativeLaunch((text) => void add(text), now);
+  useNotificationTaps(setOpenId);
 
   // The sheet shows the task as it is now; if it was deleted elsewhere it simply closes.
   const editing = tasks.tasks.find((t) => t.id === openId);
@@ -152,6 +154,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
         tasks={tasks.tasks}
         lists={lists.lists}
         today={today()}
+        nowTime={timeOfMs(now())}
         newId={newId}
         selection={selection}
         ready={tasks.ready}

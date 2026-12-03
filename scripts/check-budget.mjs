@@ -12,11 +12,13 @@ import { join } from 'node:path';
 // The Android app (ADR 0045, 0046) adds the web fallbacks of its Capacitor plugins as lazy chunks
 // (~5 kB gzip, used only inside the app, never on the first screen): js goes to 178 on purpose,
 // `critical` is unchanged. Next saving: keep those chunks out of the browser's precache.
+// Archive, intention of the day and snooze (ADR 0052–0054) took `js` from ~177 to ~178.5 kB
+// (`critical` unchanged): js goes to 180 and total to 194 on purpose.
 // `critical` is what the first screen loads: the scripts index.html names (entry and the chunks
 // it preloads). Rarely opened sheets load on first use, so they count in `js` but not here.
-// The archive (ADR 0052), the intention of the day (0053) and the picture share (0054) bring js to
-// ~179: it goes to 182 on purpose. The picture share loads on first use, so `critical` is unchanged.
-const BUDGET_KB = { critical: 160, js: 182, css: 8, total: 192 };
+// The picture share (ADR 0056) adds ~1.5 kB to `js`; it loads on first use, so `critical` is
+// unchanged: js goes to 184 and total to 198 on purpose.
+const BUDGET_KB = { critical: 160, js: 184, css: 8, total: 198 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {

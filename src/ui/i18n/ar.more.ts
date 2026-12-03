@@ -86,4 +86,10 @@ export const arMore = {
   'remind.60': 'قبلها بساعة',
   'remind.120': 'قبلها بساعتين',
   'remind.1440': 'قبلها بيوم',
+  'snooze.title': 'أجّلها',
+  'snooze.min10': 'بعد 10 دقايق',
+  'snooze.hour1': 'بعد ساعة',
+  'snooze.tonight': 'الليلة',
+  'snooze.tomorrow': 'بكرة',
+  'snooze.nextWeek': 'الأسبوع الجاي',
 } as const;

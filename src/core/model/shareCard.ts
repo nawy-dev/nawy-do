@@ -1,4 +1,4 @@
-// The picture of an intention for sharing (ADR 0054): what is written on it, and how its text is cut
+// The picture of an intention for sharing (ADR 0056): what is written on it, and how its text is cut
 // into lines. Drawing it needs a canvas, so that part lives in `app/shareImage.ts`.
 
 /** What the picture says. All texts are already in the person's language. */

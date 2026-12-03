@@ -61,6 +61,8 @@ export interface TasksScreenProps {
   tasks: Task[];
   lists: TaskList[];
   today: string;
+  /** The time of day now (`HH:MM`): what «snooze» counts from. */
+  nowTime: string;
   newId: () => string;
   selection: Selection;
   ready: boolean;
