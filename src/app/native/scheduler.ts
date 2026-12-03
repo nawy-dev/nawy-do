@@ -53,6 +53,7 @@ export function capacitorScheduler(channelName: string): AlertScheduler {
           title: channelName,
           body: i.title,
           channelId: CHANNEL_ID,
+          extra: { taskId: i.taskId },
           schedule: { at: dateOfMs(i.atMs), allowWhileIdle: true },
         })),
       });

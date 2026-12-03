@@ -36,7 +36,11 @@ describe('capacitorScheduler', () => {
         { notifications: { id: number; body: string }[] },
       ]
     )[0];
-    expect(sent.notifications[0]).toMatchObject({ id: 1, body: 'خبز' });
+    expect(sent.notifications[0]).toMatchObject({
+      id: 1,
+      body: 'خبز',
+      extra: { taskId: 'a' },
+    });
   });
   it('only cancels when the plan is empty', async () => {
     plugin.getPending.mockResolvedValue({ notifications: [] });
