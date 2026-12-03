@@ -22,7 +22,6 @@ import { downloadBackup, shareBackup } from './backupFiles';
 import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
 import { installSignal } from './install';
-import { shareCardImage } from './shareImage';
 import { useNativeLaunch } from './native/useNativeLaunch';
 import { useAlerts } from './useAlerts';
 import { newId } from './ids';
@@ -190,7 +189,11 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
           if (ics) downloadText('nawy-do-task.ics', ics, 'text/calendar');
         }}
         onShare={canShareText() ? shareTextOnly : undefined}
-        onShareImage={(t) => shareCardImage(shareCardOf(t, today(), i18n))}
+        onShareImage={async (t) => {
+          // Drawing and sharing load on first use: the first screen does not carry them.
+          const { shareCardImage } = await import('./shareImage');
+          return shareCardImage(shareCardOf(t, today(), i18n));
+        }}
         onSave={(t, patch) => void tasks.edit(t, patch)}
         onRemove={(t) => void tasks.remove(t)}
         onDuplicate={(t) => void tasks.add(t.title, duplicateOptions(t))}

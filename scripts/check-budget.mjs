@@ -14,7 +14,9 @@ import { join } from 'node:path';
 // `critical` is unchanged. Next saving: keep those chunks out of the browser's precache.
 // `critical` is what the first screen loads: the scripts index.html names (entry and the chunks
 // it preloads). Rarely opened sheets load on first use, so they count in `js` but not here.
-const BUDGET_KB = { critical: 160, js: 178, css: 8, total: 192 };
+// The archive (ADR 0052), the intention of the day (0053) and the picture share (0054) bring js to
+// ~179: it goes to 182 on purpose. The picture share loads on first use, so `critical` is unchanged.
+const BUDGET_KB = { critical: 160, js: 182, css: 8, total: 192 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {
