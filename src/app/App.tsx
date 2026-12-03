@@ -24,6 +24,7 @@ import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
 import { installSignal } from './install';
 import { useNativeLaunch } from './native/useNativeLaunch';
+import { useNotificationTaps } from './native/notificationTaps';
 import { useAlerts } from './useAlerts';
 import { newId } from './ids';
 import { loadLang, loadSort, saveLang, saveSort } from './prefs';
@@ -97,6 +98,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
     void add(launch.shared);
   }, [launch, add]);
   const newRequests = useNativeLaunch((text) => void add(text), now);
+  useNotificationTaps(setOpenId);
 
   // The sheet shows the task as it is now; if it was deleted elsewhere it simply closes.
   const editing = tasks.tasks.find((t) => t.id === openId);
