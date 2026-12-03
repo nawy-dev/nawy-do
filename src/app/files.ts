@@ -98,4 +98,3 @@ export async function shareBlobFile(
     return e instanceof DOMException && e.name === 'AbortError' ? 'cancelled' : 'unsupported';
   }
 }
-
