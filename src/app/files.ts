@@ -71,3 +71,31 @@ export async function shareTextOnly(title: string, text: string): Promise<boolea
     return false;
   }
 }
+
+/** Saves a binary file the browser's way (an anchor with a Blob URL). */
+export function downloadBlob(filename: string, blob: Blob): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** Hands a picture to the system share sheet where the browser can; false: it cannot. */
+export async function shareBlobFile(
+  file: File,
+  title: string,
+): Promise<'shared' | 'cancelled' | 'unsupported'> {
+  if (typeof navigator === 'undefined' || !navigator.canShare) return 'unsupported';
+  try {
+    if (!navigator.canShare({ files: [file] })) return 'unsupported';
+    await navigator.share({ files: [file], title });
+    return 'shared';
+  } catch (e) {
+    return e instanceof DOMException && e.name === 'AbortError' ? 'cancelled' : 'unsupported';
+  }
+}
+

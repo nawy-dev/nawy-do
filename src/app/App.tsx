@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
-  dueSummary,
   duplicateOptions,
-  type DueSummary,
   needsBackupNudge,
   quickTask,
   resolveSelection,
@@ -17,12 +15,14 @@ import { useLists } from '@/features/lists';
 import { MAX_LISTS } from '@/core/model';
 import { useArchive, useTasks, useTrash } from '@/features/tasks';
 import { I18nProvider, makeI18n, type Lang } from '@/ui/i18n';
+import { shareCardOf } from '@/ui/details';
 import { TasksScreen } from '@/ui/shell';
 import { formatWhen, systemClock, systemToday, utcStamp } from './clock';
 import { downloadBackup, shareBackup } from './backupFiles';
 import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
 import { installSignal } from './install';
+import { shareCardImage } from './shareImage';
 import { useNativeLaunch } from './native/useNativeLaunch';
 import { useAlerts } from './useAlerts';
 import { newId } from './ids';
@@ -31,6 +31,7 @@ import { takeLaunch } from './launch';
 import { requestPersistence, type StorageState } from './storage';
 import { updateSignal } from './updateSignal';
 import { useDay } from './useDay';
+import { useDueNotice } from './useDueNotice';
 import { useExportLog } from './useExportLog';
 import { useUndoTrail } from './useUndoTrail';
 
@@ -71,7 +72,6 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
   const onAlerts = useAlerts(tasks.tasks, now, today, i18n.t('alerts.title'));
   const exportLog = useExportLog(now);
   const [nudgeLater, setNudgeLater] = useState(false);
-  const [dueLater, setDueLater] = useState(false);
 
   useEffect(() => {
     void requestPersistence().then(setStorage);
@@ -81,14 +81,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
   }, [repos, now]);
 
   const selection = resolveSelection(chosen, lists.lists);
-  // What needed attention when the app opened: counted once, so adding a task later does not
-  // pop the notice up mid-session.
-  const [due, setDue] = useState<DueSummary | undefined>(undefined);
-  const { ready: tasksReady, tasks: allTasks } = tasks;
-  useEffect(() => {
-    if (tasksReady && due === undefined) setDue(dueSummary(allTasks, today()));
-  }, [tasksReady, allTasks, due, today]);
-
+  const dueNotice = useDueNotice(tasks, selection, today, () => setChosen('today'));
   // Text shared from another app becomes a new intention (once per launch).
   const { add } = tasks;
   useEffect(() => {
@@ -148,23 +141,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
           onRestore: (ids) => void archive.restore(ids),
           onDelete: (ids) => void archive.remove(ids),
         }}
-        dueNotice={
-          due !== undefined &&
-          !tasks.failed &&
-          !dueLater &&
-          selection !== 'today' &&
-          due.overdue + due.today > 0
-            ? {
-                overdue: due.overdue,
-                today: due.today,
-                onShow: () => {
-                  setChosen('today');
-                  setDueLater(true);
-                },
-                onLater: () => setDueLater(true),
-              }
-            : undefined
-        }
+        dueNotice={dueNotice}
         backupNudge={
           tasks.ready &&
           !tasks.failed &&
@@ -213,6 +190,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
           if (ics) downloadText('nawy-do-task.ics', ics, 'text/calendar');
         }}
         onShare={canShareText() ? shareTextOnly : undefined}
+        onShareImage={(t) => shareCardImage(shareCardOf(t, today(), i18n))}
         onSave={(t, patch) => void tasks.edit(t, patch)}
         onRemove={(t) => void tasks.remove(t)}
         onDuplicate={(t) => void tasks.add(t.title, duplicateOptions(t))}

@@ -183,6 +183,7 @@ export function TasksScreen(p: TasksScreenProps) {
           onCopy={p.onCopy}
           onCalendar={() => p.onCalendar(editing)}
           onShare={p.onShare}
+          onShareImage={() => p.onShareImage(editing)}
         />
       )}
       <ListSheets

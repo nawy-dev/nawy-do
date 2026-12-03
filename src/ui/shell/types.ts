@@ -1,5 +1,6 @@
 import type {
   ListColor,
+  ShareImageResult,
   ListPatch,
   Selection,
   SortMode,
@@ -102,6 +103,8 @@ export interface TasksScreenProps {
   onCalendar: (task: Task) => void;
   /** Set where the browser can share text. */
   onShare?: ((title: string, text: string) => Promise<boolean>) | undefined;
+  /** Draws the task as a picture and shares it (or saves it where there is no share sheet). */
+  onShareImage: (task: Task) => Promise<ShareImageResult>;
   onSave: (t: Task, patch: TaskPatch) => void;
   onRemove: (t: Task) => void;
   /** Adds a copy of the task (same list, date, notes and steps; steps unchecked). */

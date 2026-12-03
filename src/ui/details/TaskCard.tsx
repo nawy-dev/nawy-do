@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { listOf, skipPatch, type Task, type TaskList, type TaskPatch } from '@/core/model';
+import {
+  listOf,
+  skipPatch,
+  type ShareImageResult,
+  type Task,
+  type TaskList,
+  type TaskPatch,
+} from '@/core/model';
 import { useI18n } from '../i18n';
 import { repeatLabel } from '../i18n/repeatLabel';
 import { formatDue, formatTime } from '../i18n/format';
@@ -40,7 +47,17 @@ interface Props {
   /** Offered only for a task with a date. */
   onCalendar: () => void;
   onShare?: ((title: string, text: string) => Promise<boolean>) | undefined;
+  /** Draws the task as a picture and shares or saves it. */
+  onShareImage: () => Promise<ShareImageResult>;
 }
+
+type Note = 'card.copied' | 'card.imageShared' | 'card.imageSaved' | 'card.imageFailed';
+const IMAGE_NOTE: Record<ShareImageResult, Note | null> = {
+  shared: 'card.imageShared',
+  saved: 'card.imageSaved',
+  failed: 'card.imageFailed',
+  cancelled: null,
+};
 
 /**
  * What a tap on a task opens: the task as it is, with quick actions (edit, copy, share, delete).
@@ -60,10 +77,11 @@ export function TaskCard({
   onCopy,
   onCalendar,
   onShare,
+  onShareImage,
 }: Props) {
   const i18n = useI18n();
   const { t } = i18n;
-  const [copied, setCopied] = useState(false);
+  const [note, setNote] = useState<Note | null>(null);
   const [confirming, setConfirming] = useState(false);
   const listId = listOf(task, lists);
   const skip = skipPatch(task, today);
@@ -156,7 +174,7 @@ export function TaskCard({
             type="button"
             onClick={() =>
               void onCopy(text()).then((ok) => {
-                setCopied(ok);
+                setNote(ok ? 'card.copied' : null);
               })
             }
           >
@@ -191,6 +209,13 @@ export function TaskCard({
             <ArchiveIcon />
             {t('card.archive')}
           </button>
+          <button
+            type="button"
+            onClick={() => void onShareImage().then((r) => setNote(IMAGE_NOTE[r]))}
+          >
+            <ShareIcon />
+            {t('card.shareImage')}
+          </button>
           <button type="button" className="danger" onClick={() => setConfirming(true)}>
             <TrashIcon />
             {t('card.delete')}
@@ -198,7 +223,7 @@ export function TaskCard({
         </div>
       )}
       <p className="hint" role="status">
-        {copied ? t('card.copied') : ''}
+        {note ? t(note) : ''}
       </p>
     </Sheet>
   );

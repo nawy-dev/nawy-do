@@ -36,6 +36,12 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'backup.nawyHint':
     'Coming from the old Nawy? Tap “Export intentions” there and choose the file here. Archived intentions arrive in “Archive” in the side menu.',
   'card.archive': 'Archive',
+  'card.shareImage': 'Share as image',
+  'card.imageShared': 'Image shared.',
+  'card.imageSaved': 'Image downloaded.',
+  'card.imageFailed': 'Could not make the image.',
+  'share.intention': 'Intention',
+  'share.todayIntention': 'Intention of the day',
   'card.intention': 'Intention of the day',
   'card.intentionOff': 'Remove intention of the day',
   'group.intention': 'Intention of the day',

@@ -1,6 +1,7 @@
 export * from './types';
 export * from './task';
 export * from './intention';
+export * from './shareCard';
 export * from './steps';
 export * from './backupNudge';
 export * from './dueSummary';
