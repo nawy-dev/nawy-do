@@ -6,6 +6,7 @@ interface Props {
   task: Task;
   lists: TaskList[];
   today: string;
+  nowTime: string;
   newId: () => string;
   onSave: (patch: TaskPatch) => void;
   onRemove: () => void;
@@ -40,6 +41,7 @@ export function TaskSheets(p: Props) {
       task={p.task}
       lists={p.lists}
       today={p.today}
+      nowTime={p.nowTime}
       onSave={p.onSave}
       onEdit={() => setEditing(true)}
       onRemove={remove}
