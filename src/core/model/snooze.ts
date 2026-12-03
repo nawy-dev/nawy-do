@@ -1,5 +1,6 @@
 import { addDays, isCivilDate, isCivilTime } from './civil';
-import type { Task, TaskPatch } from './types';
+import type { TaskPatch } from './task';
+import type { Task } from './types';
 
 // Snoozing: pushing a task to a later moment with one tap. Pure: the caller passes today's date
 // and the time now (D-005), so nothing here reads the clock.
