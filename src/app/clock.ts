@@ -9,6 +9,12 @@ export function systemToday(): string {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
+/** The time of day now in the device's time zone, `HH:MM` (24 h), for a timestamp. */
+export function timeOfMs(ms: number): string {
+  const d = new Date(ms);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 /** A readable local date and time for a stored timestamp (this file is the only one that reads `Date`). */
 export const formatWhen = (ms: number, lang = 'ar'): string =>
   new Date(ms).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });

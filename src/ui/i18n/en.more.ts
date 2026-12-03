@@ -84,4 +84,10 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'remind.60': '1 hour before',
   'remind.120': '2 hours before',
   'remind.1440': '1 day before',
+  'snooze.title': 'Snooze',
+  'snooze.min10': 'In 10 minutes',
+  'snooze.hour1': 'In an hour',
+  'snooze.tonight': 'Tonight',
+  'snooze.tomorrow': 'Tomorrow',
+  'snooze.nextWeek': 'Next week',
 };

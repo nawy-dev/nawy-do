@@ -18,7 +18,7 @@ import { MAX_LISTS } from '@/core/model';
 import { useArchive, useTasks, useTrash } from '@/features/tasks';
 import { I18nProvider, makeI18n, type Lang } from '@/ui/i18n';
 import { TasksScreen } from '@/ui/shell';
-import { formatWhen, systemClock, systemToday, utcStamp } from './clock';
+import { formatWhen, systemClock, systemToday, timeOfMs, utcStamp } from './clock';
 import { downloadBackup, shareBackup } from './backupFiles';
 import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
@@ -176,6 +176,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
         tasks={tasks.tasks}
         lists={lists.lists}
         today={today()}
+        nowTime={timeOfMs(now())}
         newId={newId}
         selection={selection}
         ready={tasks.ready}
