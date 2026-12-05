@@ -29,6 +29,27 @@ export async function shareNativeFile(filename: string, text: string): Promise<b
   }
 }
 
+/** Writes a PNG (base64, no prefix) to the cache and opens the share sheet for it. */
+export async function shareNativeImage(
+  filename: string,
+  base64: string,
+  title: string,
+): Promise<'shared' | 'cancelled' | 'failed'> {
+  try {
+    const { fs, share } = await plugins();
+    const written = await fs.Filesystem.writeFile({
+      path: filename,
+      data: base64,
+      directory: fs.Directory.Cache,
+    });
+    await share.share({ title, files: [written.uri] });
+    return 'shared';
+  } catch (e) {
+    // Closing the share sheet rejects with a message that says it was cancelled.
+    return /cancel/i.test(e instanceof Error ? e.message : String(e)) ? 'cancelled' : 'failed';
+  }
+}
+
 /** Opens the share sheet for text. False if it failed or was cancelled. */
 export async function shareNativeText(title: string, text: string): Promise<boolean> {
   try {

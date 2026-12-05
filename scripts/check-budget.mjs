@@ -16,7 +16,9 @@ import { join } from 'node:path';
 // (`critical` unchanged): js goes to 180 and total to 194 on purpose.
 // `critical` is what the first screen loads: the scripts index.html names (entry and the chunks
 // it preloads). Rarely opened sheets load on first use, so they count in `js` but not here.
-const BUDGET_KB = { critical: 160, js: 180, css: 8, total: 194 };
+// The picture share (ADR 0056) adds ~1.5 kB to `js`; it loads on first use, so `critical` is
+// unchanged: js goes to 184 and total to 198 on purpose.
+const BUDGET_KB = { critical: 160, js: 184, css: 8, total: 198 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {

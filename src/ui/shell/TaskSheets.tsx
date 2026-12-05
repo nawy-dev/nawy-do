@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Task, TaskList, TaskPatch } from '@/core/model';
+import type { ShareImageResult, Task, TaskList, TaskPatch } from '@/core/model';
 import { DetailsSheet, TaskCard } from '../details';
 
 interface Props {
@@ -17,6 +17,7 @@ interface Props {
   onCopy: (text: string) => Promise<boolean>;
   onCalendar: () => void;
   onShare?: ((title: string, text: string) => Promise<boolean>) | undefined;
+  onShareImage: () => Promise<ShareImageResult>;
 }
 
 /** A tap on a task opens its card; «Edit» on the card opens the full form for the same task. */
@@ -61,6 +62,7 @@ export function TaskSheets(p: Props) {
       onCopy={p.onCopy}
       onCalendar={p.onCalendar}
       onShare={p.onShare}
+      onShareImage={p.onShareImage}
     />
   );
 }
