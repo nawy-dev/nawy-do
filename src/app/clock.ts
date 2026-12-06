@@ -1,13 +1,16 @@
 // The single place that reads the system clock (D-005). Everything else receives `now`.
 export const systemClock = (): number => Date.now();
 
-/** Today's civil date in the device's local time zone, `YYYY-MM-DD`. */
-export function systemToday(): string {
-  const d = new Date();
+/** The civil date of a timestamp in the device's local time zone, `YYYY-MM-DD`. */
+export function localDay(ms: number): string {
+  const d = new Date(ms);
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
+
+/** Today's civil date in the device's local time zone, `YYYY-MM-DD`. */
+export const systemToday = (): string => localDay(Date.now());
 
 /** The time of day now in the device's time zone, `HH:MM` (24 h), for a timestamp. */
 export function timeOfMs(ms: number): string {

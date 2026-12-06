@@ -15,7 +15,7 @@ import { ClearDoneSheet } from './ClearDoneSheet';
 import { Drawer } from './Drawer';
 import { ExportSheet } from './lazySheets';
 import { RemovedToast } from './RemovedToast';
-import { StorageSheets } from './StorageSheets';
+import { MenuSheets } from './MenuSheets';
 import { InputBar } from './InputBar';
 import { Notices } from './Notices';
 import { TaskSheets } from './TaskSheets';
@@ -26,7 +26,7 @@ import type { TasksScreenProps } from './types';
 import { usePageSwipe } from './usePageSwipe';
 import { useScreenState } from './useScreenState';
 
-export type { ArchiveProps, DataProps, TasksScreenProps, TrashProps } from './types';
+export type { ArchiveProps, DataProps, StatsProps, TasksScreenProps, TrashProps } from './types';
 
 /** The whole screen as a function of its props: easy to test and to preview without a database. */
 export function TasksScreen(p: TasksScreenProps) {
@@ -153,10 +153,8 @@ export function TasksScreen(p: TasksScreenProps) {
           onClose={() => ui.setMenuOpen(false)}
           offers={p.offers}
           onData={openData}
-          onArchive={() => ui.setArchiveOpen(true)}
-          archiveCount={p.archive.items.length}
-          onTrash={() => ui.setTrashOpen(true)}
-          trashCount={p.trash.items.length}
+          onOpen={ui.openMenuSheet}
+          counts={{ archive: p.archive.items.length, trash: p.trash.items.length }}
         />
       )}
       {ui.adding && (
@@ -198,7 +196,7 @@ export function TasksScreen(p: TasksScreenProps) {
         onMove={p.onMoveList}
       />
       <Suspense fallback={null}>
-        <StorageSheets p={p} ui={ui} />
+        <MenuSheets p={p} ui={ui} />
         {ui.clearIds && (
           <ClearDoneSheet
             count={ui.clearIds.length}

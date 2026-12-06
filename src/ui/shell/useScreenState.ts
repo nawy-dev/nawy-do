@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { MenuSheet } from './Drawer';
 import { useShortcuts } from './useShortcuts';
 
 /** A list sheet: creating a new one, or the options of an existing one. */
@@ -14,6 +15,7 @@ export function useScreenState(startAdding = false, addRequest = 0) {
   const [dataOpen, setDataOpen] = useState(false);
   const [trashOpen, setTrashOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
   /** The finished tasks waiting for «delete all completed» to be confirmed. */
   const [clearIds, setClearIds] = useState<string[] | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
@@ -29,6 +31,8 @@ export function useScreenState(startAdding = false, addRequest = 0) {
 
   const toggleSearch = () => setQuery((q) => (q === null ? '' : null));
   useShortcuts({ onNew: () => setAdding(true), onSearch: toggleSearch });
+  const openMenuSheet = (name: MenuSheet) =>
+    ({ stats: setStatsOpen, archive: setArchiveOpen, trash: setTrashOpen })[name](true);
 
   return {
     sheet,
@@ -41,6 +45,9 @@ export function useScreenState(startAdding = false, addRequest = 0) {
     setTrashOpen,
     archiveOpen,
     setArchiveOpen,
+    statsOpen,
+    setStatsOpen,
+    openMenuSheet,
     exportOpen,
     setExportOpen,
     adding,

@@ -27,5 +27,7 @@ Source: <https://github.com/google/material-design-icons> at commit `10ecc147906
 | `notifications.svg`          | turn on due-time alerts, in the side menu              |
 | `library_add.svg`            | duplicate a task, on the task card                     |
 | `share.svg`                  | share a task, on the task card                         |
+| `archive.svg`                | the archive, in the side menu and on the task card     |
+| `bar_chart.svg`              | statistics, in the side menu                           |
 
 Rules (from the design system): only real Material Symbols files, Outlined; no Emoji, no hand-drawn "Material-style" paths, no second icon pack in the same screen. A new icon = copy the file from the source above, add a row here. They are turned into React components by `vite-plugin-svgr` (`?react`) in `ui/primitives/icons.tsx`.

@@ -50,10 +50,18 @@ export interface ArchiveProps {
   onDelete: (ids: string[]) => void;
 }
 
+/** The statistics sheet: the tasks on screen plus these. */
+export interface StatsProps {
+  archived: Task[];
+  /** The civil day of a timestamp in the device's time zone. */
+  dayOf: (ms: number) => string;
+}
+
 export interface TasksScreenProps {
   data: DataProps;
   trash: TrashProps;
   archive: ArchiveProps;
+  stats: StatsProps;
   /** Set when it is time to ask for a backup; «خُد نسخة» opens «بياناتي», «بعدين» hides it. */
   /** Overdue and due-today counts to flag when the app opens; «اعرضها» goes to «اليوم». */
   dueNotice?: { overdue: number; today: number; onShow: () => void; onLater: () => void };
