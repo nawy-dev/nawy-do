@@ -18,10 +18,10 @@ import { join } from 'node:path';
 // it preloads). Rarely opened sheets load on first use, so they count in `js` but not here.
 // The picture share (ADR 0056) adds ~1.5 kB to `js`; it loads on first use, so `critical` is
 // unchanged: js goes to 184 and total to 198 on purpose.
-// Statistics (ADR 0057) is a sheet loaded on first use (~3.5 kB in `js`) with its own block of
-// styles, which takes `css` from 7.9 to ~8.3 kB: css goes to 9 and js to 186 on purpose. Its strings
-// and two icons add ~1.3 kB to `critical`, which is meant to stay under its limit.
-const BUDGET_KB = { critical: 160, js: 186, css: 9, total: 198 };
+// Statistics (ADR 0057) is a sheet loaded on first use with its own block of styles, which took
+// `css` from 7.9 to 8.1 kB: css goes to 9 on purpose. `js` is ~183 and `critical` ~159 (its strings
+// and two icons are in the first bundle): both stay under their limits, with ~1 kB to spare.
+const BUDGET_KB = { critical: 160, js: 184, css: 9, total: 198 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {
