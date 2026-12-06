@@ -17,7 +17,7 @@ import { useArchive, useTasks, useTrash } from '@/features/tasks';
 import { I18nProvider, makeI18n, type Lang } from '@/ui/i18n';
 import { shareCardOf } from '@/ui/details';
 import { TasksScreen } from '@/ui/shell';
-import { formatWhen, systemClock, systemToday, timeOfMs, utcStamp } from './clock';
+import { formatWhen, localDay, systemClock, systemToday, timeOfMs, utcStamp } from './clock';
 import { downloadBackup, shareBackup } from './backupFiles';
 import { getDb } from './db';
 import { canShareFile, canShareText, copyText, downloadText, shareTextOnly } from './files';
@@ -41,10 +41,18 @@ interface Props {
   db?: NawyDoDb;
   now?: () => number;
   today?: () => string;
+  /** The civil day of a timestamp (the device's time zone): what the statistics group by. */
+  dayOf?: (ms: number) => string;
 }
 
 /** The only place that wires features to the screen. */
-export function App({ repositories, db, now = systemClock, today = systemToday }: Props) {
+export function App({
+  repositories,
+  db,
+  now = systemClock,
+  today = systemToday,
+  dayOf = localDay,
+}: Props) {
   const repos = useMemo(
     () => repositories ?? createDexieRepositories(db ?? getDb()),
     [repositories, db],
@@ -142,6 +150,7 @@ export function App({ repositories, db, now = systemClock, today = systemToday }
           onRestore: (ids) => void archive.restore(ids),
           onDelete: (ids) => void archive.remove(ids),
         }}
+        stats={{ archived: archive.items, dayOf }}
         dueNotice={dueNotice}
         backupNudge={
           tasks.ready &&

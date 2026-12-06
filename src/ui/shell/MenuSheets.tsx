@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArchiveSheet, BackupSheet, TrashSheet } from './lazySheets';
+import { ArchiveSheet, BackupSheet, StatsSheet, TrashSheet } from './lazySheets';
 import type { TasksScreenProps } from './types';
 import type { ScreenState } from './useScreenState';
 
@@ -8,10 +8,19 @@ interface Props {
   ui: ScreenState;
 }
 
-/** The sheets behind the side menu: the archive, the trash and «بياناتي». Rendered inside a Suspense. */
-export function StorageSheets({ p, ui }: Props): ReactNode {
+/** The sheets behind the side menu: statistics, the archive, the trash and «بياناتي». Inside a Suspense. */
+export function MenuSheets({ p, ui }: Props): ReactNode {
   return (
     <>
+      {ui.statsOpen && (
+        <StatsSheet
+          tasks={p.tasks}
+          archived={p.stats.archived}
+          today={p.today}
+          dayOf={p.stats.dayOf}
+          onClose={() => ui.setStatsOpen(false)}
+        />
+      )}
       {ui.archiveOpen && (
         <ArchiveSheet
           items={p.archive.items}

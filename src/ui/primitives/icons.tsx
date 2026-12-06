@@ -3,6 +3,8 @@
 // `vite-plugin-svgr` turns each into a component; fill/aria come from the svgr config in
 // vite.config.ts (currentColor, aria-hidden), so icons take the colour of the text around them.
 import AddSvg from '../../assets/icons/add.svg?react';
+import ArchiveSvg from '../../assets/icons/archive.svg?react';
+import BarChartSvg from '../../assets/icons/bar_chart.svg?react';
 import CalendarSvg from '../../assets/icons/calendar_month.svg?react';
 import CloseSvg from '../../assets/icons/close.svg?react';
 import DeleteSvg from '../../assets/icons/delete.svg?react';
@@ -48,8 +50,8 @@ export const EditIcon = () => <EditSvg />;
 export const CopyIcon = () => <CopySvg />;
 export const RepeatIcon = () => <RepeatSvg />;
 export const ChecklistIcon = () => <ChecklistSvg />;
-// No Material «archive» file could be fetched here: the checklist glyph stands in for now.
-export const ArchiveIcon = () => <ChecklistSvg />;
+export const ArchiveIcon = () => <ArchiveSvg />;
+export const StatsIcon = () => <BarChartSvg />;
 export const BellIcon = () => <BellSvg />;
 export const DuplicateIcon = () => <DuplicateSvg />;
 export const ShareIcon = () => <ShareSvg />;

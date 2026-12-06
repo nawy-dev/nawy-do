@@ -8,6 +8,7 @@ import {
   IconButton,
   LanguageIcon,
   PlusIcon,
+  StatsIcon,
   TrashIcon,
 } from '../primitives';
 import { loadTheme, setTheme, THEMES } from '../theme';
@@ -15,15 +16,16 @@ import { useBackClose } from '../sheet/useBackClose';
 import { useDrawerSwipe } from '../sheet/useDrawerSwipe';
 import { useFocusTrap } from '../sheet/useFocusTrap';
 
+/** The sheets the menu opens besides «بياناتي». */
+export type MenuSheet = 'stats' | 'archive' | 'trash';
+
 interface Props {
   onClose: () => void;
   onData: () => void;
-  onArchive: () => void;
-  /** How many tasks the archive holds. */
-  archiveCount: number;
-  onTrash: () => void;
-  /** How many deleted tasks the trash holds. */
-  trashCount: number;
+  /** Opens one of the other sheets behind the menu. */
+  onOpen: (sheet: MenuSheet) => void;
+  /** How many tasks the archive holds, and how many deleted ones the trash holds. */
+  counts: { archive: number; trash: number };
   /** What the browser currently lets the app offer: each is present only while it applies. */
   offers: Offers;
 }
@@ -70,15 +72,7 @@ function Segmented<V extends string>(p: {
 const NAMES: Record<Lang, string> = { ar: 'العربية', en: 'English' };
 
 /** The side menu: settings and data (the lists themselves are the tabs). */
-export function Drawer({
-  onClose,
-  onData,
-  onArchive,
-  archiveCount,
-  onTrash,
-  trashCount,
-  offers,
-}: Props) {
+export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
   const { t, num, lang, setLang } = useI18n();
   const [theme, setThemeState] = useState(loadTheme);
   useBackClose(onClose);
@@ -136,19 +130,23 @@ export function Drawer({
           />
         )}
         <p className="drawer-section">{t('drawer.data')}</p>
+        <button type="button" className="drawer-item" onClick={pick(() => onOpen('stats'))}>
+          <StatsIcon />
+          {t('menu.stats')}
+        </button>
         <button type="button" className="drawer-item" onClick={pick(onData)}>
           <DataIcon />
           {t('menu.data')}
         </button>
-        <button type="button" className="drawer-item" onClick={pick(onArchive)}>
+        <button type="button" className="drawer-item" onClick={pick(() => onOpen('archive'))}>
           <ArchiveIcon />
           {t('menu.archive')}
-          {archiveCount > 0 && <span className="drawer-count">{num(archiveCount)}</span>}
+          {counts.archive > 0 && <span className="drawer-count">{num(counts.archive)}</span>}
         </button>
-        <button type="button" className="drawer-item" onClick={pick(onTrash)}>
+        <button type="button" className="drawer-item" onClick={pick(() => onOpen('trash'))}>
           <TrashIcon />
           {t('menu.trash')}
-          {trashCount > 0 && <span className="drawer-count">{num(trashCount)}</span>}
+          {counts.trash > 0 && <span className="drawer-count">{num(counts.trash)}</span>}
         </button>
         {offers.onAlerts && (
           <button type="button" className="drawer-item" onClick={pick(offers.onAlerts)}>

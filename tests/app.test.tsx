@@ -423,6 +423,48 @@ describe('update banner', () => {
     await within(trash).findByText('للسلة');
   });
 
+  it('the statistics sheet is honest when nothing is achieved, then counts what is', async () => {
+    // The clock here is near 1970, so every achievement is put on «today» to be in this month.
+    render(<App db={db} now={now} today={today} dayOf={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    chooseFromDrawer('الإحصائيات');
+    const empty = await screen.findByRole('dialog', { name: 'الإحصائيات' });
+    expect(within(empty).getByText('لسه مفيش نوايا منجزة.')).toBeTruthy();
+    fireEvent.click(within(empty).getByRole('button', { name: 'إغلاق' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'الإحصائيات' })).toBeNull());
+
+    await addIntention('خلصتها');
+    await addIntention('لسه');
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'إنجاز: خلصتها' }));
+    await screen.findByRole('checkbox', { name: 'إلغاء إنجاز: خلصتها', hidden: true });
+    chooseFromDrawer('الإحصائيات');
+    const sheet = await screen.findByRole('dialog', { name: 'الإحصائيات' });
+    const month = within(sheet).getByLabelText('نية منجزة الشهر ده');
+    expect(within(month).getByText('1')).toBeTruthy();
+    expect(within(month).getByText('أكتر من الشهر اللي فات بـ 1')).toBeTruthy();
+    // One open, one achieved: half done, a one-day streak.
+    expect(within(sheet).getByText('نشطة دلوقتي').textContent).toBe('1نشطة دلوقتي');
+    expect(within(sheet).getByText('معدل الإنجاز').textContent).toBe('50%معدل الإنجاز');
+    expect(within(sheet).getByText('أيام متتالية').textContent).toBe('1أيام متتالية');
+    // The week ends today (2026-10-27, a Tuesday) with the one achievement.
+    expect(within(sheet).getByLabelText('الثلاثاء: 1')).toBeTruthy();
+    expect(within(sheet).getByLabelText('الاثنين: 0')).toBeTruthy();
+  });
+
+  it('an archived achievement still counts in the statistics', async () => {
+    render(<App db={db} now={now} today={today} dayOf={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    await addIntention('اتأرشفت');
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'إنجاز: اتأرشفت' }));
+    await screen.findByRole('checkbox', { name: 'إلغاء إنجاز: اتأرشفت', hidden: true });
+    chooseFromMenu('أرشفة المنجزات');
+    await waitFor(() => expect(screen.queryByText('اتأرشفت')).toBeNull());
+    chooseFromDrawer('الإحصائيات');
+    const sheet = await screen.findByRole('dialog', { name: 'الإحصائيات' });
+    expect(within(sheet).getByText('معدل الإنجاز').textContent).toBe('100%معدل الإنجاز');
+    expect(within(sheet).getByText('نشطة دلوقتي').textContent).toBe('0نشطة دلوقتي');
+  });
+
   it('the intention of the day sits on top of «اليوم» without a date, and is gone the next day', async () => {
     let day = '2026-10-27';
     const { rerender } = render(<App db={db} now={now} today={() => day} />);

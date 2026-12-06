@@ -6,6 +6,7 @@ export const TrashSheet = lazy(() => import('../trash').then((m) => ({ default: 
 export const ArchiveSheet = lazy(() =>
   import('../archive').then((m) => ({ default: m.ArchiveSheet })),
 );
+export const StatsSheet = lazy(() => import('../stats').then((m) => ({ default: m.StatsSheet })));
 export const BackupSheet = lazy(() =>
   import('../backup').then((m) => ({ default: m.BackupSheet })),
 );
