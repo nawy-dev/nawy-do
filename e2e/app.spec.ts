@@ -35,6 +35,38 @@ test('completes, then deletes with undo', async ({ page }) => {
   await expect(page.getByText('المنجزة (1)')).toBeVisible();
 });
 
+test.describe('with animations on', () => {
+  // The other tests run with «reduce motion» (see playwright.config.ts), so a task leaves the list
+  // at once; here the real thing plays, from the production build and its separate chunk.
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('the finished row plays out, then moves to «Completed»; the last task throws confetti', async ({
+    page,
+  }) => {
+    await add(page, 'مهمة اختبار');
+    await page.getByRole('checkbox', { name: 'إنجاز: مهمة اختبار' }).click();
+    await expect(page.getByText('المنجزة (1)')).toBeVisible();
+    const confetti = page.locator('body > canvas[aria-hidden="true"]');
+    await expect(confetti).toBeVisible();
+    await expect(confetti).toHaveCount(0); // it takes itself away
+  });
+
+  test('turned off in the side menu, nothing is thrown, and the choice is remembered', async ({
+    page,
+  }) => {
+    await page.getByRole('button', { name: 'القائمة الجانبية' }).click();
+    await page.getByRole('radio', { name: 'مقفول' }).click();
+    await page.getByRole('button', { name: 'إغلاق' }).click();
+    await add(page, 'مهمة صامتة');
+    await page.getByRole('checkbox', { name: 'إنجاز: مهمة صامتة' }).click();
+    await expect(page.getByText('المنجزة (1)')).toBeVisible();
+    await expect(page.locator('body > canvas')).toHaveCount(0);
+    await page.reload();
+    await page.getByRole('button', { name: 'القائمة الجانبية' }).click();
+    await expect(page.getByRole('radio', { name: 'مقفول' })).toBeChecked();
+  });
+});
+
 /** What is really stored (the screen shows a preview of the new order before the write ends). */
 const stored = (page: Page) =>
   page.evaluate(

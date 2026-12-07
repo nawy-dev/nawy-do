@@ -70,6 +70,16 @@
     center / 80% no-repeat;
   border-color: var(--brand);
 }
+/* The dark themes' brand is a light blue, so the tick on it is the dark --on-brand (tokens.css). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .circle:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23062e6f' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme='dark'] .circle:checked,
+:root[data-theme='black'] .circle:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23062e6f' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
 .body {
   flex: 1;
   min-inline-size: 0;
@@ -261,6 +271,21 @@
 .empty svg {
   color: var(--line);
 }
+/* Everything is done: the words settle in just after the drawing, as the last row finishes leaving. */
+.empty.cleared p {
+  animation: empty-in 0.45s 0.4s ease-out backwards;
+}
+@keyframes empty-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty.cleared p {
+    animation: none;
+  }
+}
 .status {
   color: var(--muted);
   text-align: center;
@@ -397,20 +422,21 @@ body:has([data-drop-over]) .row.dragging {
   color: inherit;
 }
 
-/* Completing: the circle fills (see .circle), the row fades and folds away, then it moves. */
+/* Completing, in order: the circle fills and pops, a ring spreads from it, the tick draws itself and
+   a line runs through the title; the row stays a moment so it is seen, then fades and folds away.
+   The whole run is LEAVE_MS in TaskRow.tsx. */
 .row.leaving {
-  animation: row-leave 0.26s ease-in forwards;
+  animation: row-leave 0.56s linear forwards;
   pointer-events: none;
   max-block-size: 8rem;
   overflow: hidden;
 }
-.row.leaving .title {
-  text-decoration: line-through;
-  color: var(--muted);
-}
 @keyframes row-leave {
-  60% {
-    opacity: 0;
+  64% {
+    opacity: 1;
+    transform: none;
+    max-block-size: 8rem;
+    animation-timing-function: ease-in;
   }
   to {
     opacity: 0;
@@ -420,6 +446,82 @@ body:has([data-drop-over]) .row.dragging {
 }
 [dir='rtl'] .row.leaving {
   --leave: -24px;
+}
+.row.leaving .title {
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 2px;
+  animation: strike 0.3s 0.08s ease-out forwards;
+}
+[dir='rtl'] .strike {
+  background-position: 100% 58%;
+}
+@keyframes strike {
+  to {
+    background-size: 100% 2px;
+  }
+}
+.hit > * {
+  grid-area: 1 / 1;
+}
+.row.leaving .circle:checked {
+  background-image: none;
+  animation: pop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+  }
+}
+.tick {
+  position: relative; /* above the circle, which is lifted onto its own layer while it pops */
+  inline-size: 22px;
+  block-size: 22px;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--on-brand); /* the same colour as the tick a finished row shows (.circle:checked) */
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tick path {
+  stroke-dasharray: 1;
+  animation: tick 0.24s 0.1s ease-out both;
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0; /* no dot of the round cap before the line starts */
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.row.leaving .hit::after {
+  content: '';
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  inline-size: 22px;
+  block-size: 22px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ripple 0.5s ease-out forwards;
+}
+@keyframes ripple {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
 }
 .circle {
   transition:

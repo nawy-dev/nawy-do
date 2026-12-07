@@ -49,6 +49,20 @@ describe('App', () => {
     await waitFor(() => expect(screen.queryByText('المنجزة (1)')).toBeNull());
   });
 
+  it('turns the celebration off from the side menu, and remembers it', async () => {
+    localStorage.removeItem('nawy-do:celebrate');
+    render(<App db={db} now={now} today={today} />);
+    await screen.findByText(/مفيش نوايا/);
+    fireEvent.click(screen.getByRole('button', { name: 'القائمة الجانبية' }));
+    const group = within(screen.getByRole('radiogroup', { name: 'الاحتفال والصوت' }));
+    expect(group.getByRole('radio', { name: 'شغّال' }).getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(group.getByRole('radio', { name: 'مقفول' }));
+    expect(group.getByRole('radio', { name: 'مقفول' }).getAttribute('aria-checked')).toBe('true');
+    expect(localStorage.getItem('nawy-do:celebrate')).toBe('off');
+    fireEvent.click(group.getByRole('radio', { name: 'شغّال' }));
+    expect(localStorage.getItem('nawy-do:celebrate')).toBeNull();
+  });
+
   it('duplicates a task from its card', async () => {
     render(<App db={db} now={now} today={today} />);
     await addIntention('كتاب');

@@ -11,6 +11,7 @@ import {
   type Selection,
   type Task,
 } from '@/core/model';
+import { useWarmCelebration } from '../celebrate';
 import { Illustration, type IllustrationName } from '../illustrations';
 import { useI18n } from '../i18n';
 import { ChevronIcon } from '../primitives';
@@ -52,6 +53,7 @@ export function TaskList({
   header,
 }: Props) {
   const { t, num } = useI18n();
+  useWarmCelebration();
   const grouped = groupTasks(view === 'starred' ? tasks.filter((t) => t.starred) : tasks);
   const openSorted = isSortable(view) ? sortOpen(grouped.open, sort) : grouped.open;
   const canSort = !picked && canReorder(view, grouped.open.length, sort);
@@ -63,9 +65,13 @@ export function TaskList({
     </div>
   );
 
+  // The only open task this view still shows, if there is just one: finishing it clears the view.
+  let lastId: string | undefined;
+
   const row = (t: Task, sort?: SortState) => (
     <TaskRow
       key={t.id}
+      last={t.id === lastId}
       task={t}
       today={today}
       onToggle={onToggle}
@@ -118,6 +124,13 @@ export function TaskList({
     // «نية اليوم» sits on top on its own, and is not repeated in the groups below it.
     const pinned = view === 'today' ? intentionOf(tasks, today) : undefined;
     const g = groupScheduled(pinned ? tasks.filter((x) => x.id !== pinned.id) : tasks, today);
+    const left = [
+      ...(pinned?.status === 'open' ? [pinned] : []),
+      ...g.overdue,
+      ...g.today,
+      ...g.upcoming,
+    ];
+    lastId = left.length === 1 ? left[0]?.id : undefined;
     if (!pinned && g.overdue.length + g.today.length + g.upcoming.length === 0) {
       return card(<Empty kind="inbox" text={t(`empty.${view}`)} />);
     }
@@ -153,6 +166,7 @@ export function TaskList({
 
   const { done } = grouped;
   const open = openSorted;
+  if (view !== 'search' && open.length === 1) lastId = open[0]?.id;
   return (
     <>
       {card(
@@ -190,7 +204,7 @@ export function TaskList({
 
 function Empty({ kind, text, sub }: { kind: IllustrationName; text: string; sub?: string }) {
   return (
-    <div className="empty">
+    <div className={kind === 'done' ? 'empty cleared' : 'empty'}>
       <Illustration name={kind} />
       <p className={sub ? 'empty-title' : undefined}>{text}</p>
       {sub && <p>{sub}</p>}
