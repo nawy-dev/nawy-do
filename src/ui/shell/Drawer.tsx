@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { cheer, loadCelebrate, setCelebrate } from '../celebrate';
 import { useI18n, LANGS, type Lang } from '../i18n';
 import {
   ArchiveIcon,
@@ -75,6 +76,7 @@ const NAMES: Record<Lang, string> = { ar: 'العربية', en: 'English' };
 export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
   const { t, num, lang, setLang } = useI18n();
   const [theme, setThemeState] = useState(loadTheme);
+  const [celebrating, setCelebrating] = useState(loadCelebrate);
   useBackClose(onClose);
   const trap = useFocusTrap<HTMLDivElement>();
   useDrawerSwipe(trap.ref, onClose);
@@ -129,6 +131,19 @@ export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
             }}
           />
         )}
+        <Segmented
+          label={t('drawer.celebrate')}
+          value={celebrating ? 'on' : 'off'}
+          options={[
+            { value: 'on', text: t('drawer.on') },
+            { value: 'off', text: t('drawer.off') },
+          ]}
+          onChange={(v) => {
+            setCelebrating(v === 'on');
+            setCelebrate(v === 'on');
+            if (v === 'on') cheer('done'); // lets the person hear what they just turned on
+          }}
+        />
         <p className="drawer-section">{t('drawer.data')}</p>
         <button type="button" className="drawer-item" onClick={pick(() => onOpen('stats'))}>
           <StatsIcon />
