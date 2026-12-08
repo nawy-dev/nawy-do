@@ -22,10 +22,10 @@ import { join } from 'node:path';
 // `css` from 7.9 to 8.1 kB: css goes to 9 on purpose. `js` is ~183 and `critical` ~159 (its strings
 // and two icons are in the first bundle): both stay under their limits, with ~1 kB to spare.
 // The celebration (ADR 0058) is a chunk of its own, fetched when the app is idle (sounds and
-// confetti, ~1.5 kB gzip): it counts in `js` and not in `critical`. What it leaves in the first
-// bundle is small (the side-menu switch, the row's tick, the loader and ~100 characters of text,
-// ~0.9 kB). `js` goes to 187 and `critical` to 161 on purpose.
-const BUDGET_KB = { critical: 161, js: 187, css: 9, total: 198 };
+// confetti, 1.7 kB gzip): it counts in `js`, not in `critical`. What it leaves in the first bundle
+// is small (the side-menu switch, the row's tick, the loader and some text): `critical` went from
+// 159.1 to 159.7 kB and stays at 160. `js` went from 182.9 to 185.2 kB, so its limit goes to 186.
+const BUDGET_KB = { critical: 160, js: 186, css: 9, total: 198 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {
