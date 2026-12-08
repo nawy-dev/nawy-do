@@ -2,8 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // A recording stand-in for the browser's audio: what matters is which notes are started, and when.
 const played: { hz: number; at: number }[] = [];
-let made = 0;
-let latest: FakeAudio | undefined;
+const contexts: FakeAudio[] = [];
 
 class FakeAudio {
   state = 'running';
@@ -11,8 +10,7 @@ class FakeAudio {
   destination = {};
   resume = vi.fn(() => Promise.resolve());
   constructor() {
-    made++;
-    latest = this;
+    contexts.push(this);
   }
   createBiquadFilter() {
     return { type: '', frequency: { value: 0 }, connect: vi.fn() };
@@ -47,8 +45,7 @@ async function fresh() {
 
 beforeEach(() => {
   played.length = 0;
-  made = 0;
-  latest = undefined;
+  contexts.length = 0;
   localStorage.clear();
 });
 afterEach(() => {
@@ -81,11 +78,12 @@ describe('the sounds', () => {
     vi.stubGlobal('AudioContext', FakeAudio);
     const { sound } = await fresh();
     sound.playDone();
-    expect(made).toBe(1);
-    if (latest) latest.state = 'suspended';
+    expect(contexts).toHaveLength(1);
+    const [context] = contexts;
+    if (context) context.state = 'suspended';
     sound.playDone();
-    expect(made).toBe(1);
-    expect(latest?.resume).toHaveBeenCalledTimes(1);
+    expect(contexts).toHaveLength(1);
+    expect(context?.resume).toHaveBeenCalledTimes(1);
   });
 
   it('knows the older webkit name too', async () => {
