@@ -77,7 +77,7 @@ describe('بياناتي', () => {
     await addTask(db, 'x', 'موجودة', 1);
     await open();
     pick(file('{"app":"other"}'));
-    await screen.findByText('الملف ده مش من ناوي دو.');
+    await screen.findByText('الملف ده مش من ناوي تو دو.');
     expect((await listTasks(db)).map((t) => t.title)).toEqual(['موجودة']);
   });
 

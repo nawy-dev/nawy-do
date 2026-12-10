@@ -1,4 +1,4 @@
-# Nawy To Do · ناوي دو
+# Nawy To Do · ناوي تو دو
 
 > **ناوي تعمل إيه؟** · What are you up to?
 

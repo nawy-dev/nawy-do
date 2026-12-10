@@ -104,7 +104,7 @@ export const arMore = {
   'card.calendar': 'إضافة للتقويم',
   'card.skip': 'تخطي هذه المرة',
   'menu.alerts': 'تفعيل تنبيهات الاستحقاق',
-  'alerts.title': 'ناوي دو',
+  'alerts.title': 'ناوي تو دو',
   'details.repeatEnd': 'ينتهي التكرار',
   'details.endNever': 'أبدًا',
   'details.endUntil': 'في تاريخ',

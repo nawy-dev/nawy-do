@@ -1,4 +1,4 @@
-# AGENTS.md — Nawy To Do · ناوي دو
+# AGENTS.md — Nawy To Do · ناوي تو دو
 
 مرجع العاملين على المشروع (بشر أو وكلاء).
 

@@ -1,7 +1,7 @@
 # نسخة أندرويد — الدليل الكامل (للمالك وللوكلاء)
 
 القرارات: [ADR 0045](decisions/0045-android-capacitor.md) (الغلاف والتنبيهات) و[ADR 0046](decisions/0046-android-files-share.md) (الملفات والمشاركة). الأصل الذي نُقل عنه: «تقويم» (`nawy-dev/Taqweem`، `docs/ANDROID_PLAYBOOK.md`). النمط المشترك لكل تطبيقات ناوي: `nawy-dev/design-system` ← `patterns/android-capacitor-shell.md`.
-آخر تحديث: 2026-11-22. معرّف التطبيق `todo.nawy.app`، الاسم «ناوي دو».
+آخر تحديث: 2026-11-22. معرّف التطبيق `todo.nawy.app`، الاسم «ناوي تو دو».
 
 ## 1. الفكرة في ثلاثة أسطر
 

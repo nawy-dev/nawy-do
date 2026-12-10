@@ -16,7 +16,7 @@ beforeEach(() => vi.clearAllMocks());
 
 describe('capacitorScheduler', () => {
   it('asks only when undecided and told to', async () => {
-    const s = capacitorScheduler('ناوي دو');
+    const s = capacitorScheduler('ناوي تو دو');
     plugin.checkPermissions.mockResolvedValue({ display: 'prompt' });
     expect(await s.permission(false)).toBe('prompt');
     expect(plugin.requestPermissions).not.toHaveBeenCalled();
@@ -27,7 +27,7 @@ describe('capacitorScheduler', () => {
   });
   it('replaces what the phone holds with the plan', async () => {
     plugin.getPending.mockResolvedValue({ notifications: [{ id: 9 }] });
-    await capacitorScheduler('ناوي دو').replaceAll([
+    await capacitorScheduler('ناوي تو دو').replaceAll([
       { id: 1, taskId: 'a', atMs: 5000, title: 'خبز' },
     ]);
     expect(plugin.cancel).toHaveBeenCalledWith({ notifications: [{ id: 9 }] });

@@ -78,7 +78,7 @@ SHORTCUTS = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 STRINGS = {
-    "values": ("نية جديدة", "نية جديدة في ناوي دو"),
+    "values": ("نية جديدة", "نية جديدة في ناوي تو دو"),
     "values-en": ("New intention", "New intention in Nawy To Do"),
 }
 
