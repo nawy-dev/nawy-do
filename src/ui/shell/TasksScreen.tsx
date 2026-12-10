@@ -143,6 +143,7 @@ export function TasksScreen(p: TasksScreenProps) {
               picked={ui.picked ?? undefined}
               onPick={ui.pick}
               header={header}
+              openId={editing?.id}
             />
           )}
         </div>

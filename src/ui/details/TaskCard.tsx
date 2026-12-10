@@ -93,7 +93,7 @@ export function TaskCard({
   const text = () => taskText(task, today, i18n, list?.name);
 
   return (
-    <Sheet label={t('card.title')} onClose={onClose}>
+    <Sheet label={t('card.title')} onClose={onClose} dock>
       <div className="sheet-head">
         <IconButton label={t('common.close')} onClick={onClose}>
           <CloseIcon />

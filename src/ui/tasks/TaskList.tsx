@@ -35,6 +35,8 @@ interface Props {
   onPick?: (id: string) => void;
   /** The title bar (and search field): drawn at the top of the first card. */
   header?: ReactNode;
+  /** The task whose details are open beside the list (marked in the list). */
+  openId?: string | undefined;
 }
 
 export function TaskList({
@@ -51,6 +53,7 @@ export function TaskList({
   picked,
   onPick,
   header,
+  openId,
 }: Props) {
   const { t, num } = useI18n();
   useWarmCelebration();
@@ -79,6 +82,7 @@ export function TaskList({
       onOpen={onOpen}
       onLongPress={onLongPress}
       sort={sort}
+      open={t.id === openId}
       pick={picked && onPick ? { on: picked.has(t.id), onToggle: () => onPick(t.id) } : undefined}
     />
   );

@@ -147,6 +147,38 @@
   }
 }
 
+/* Very wide screens (keep in step with DOCK_QUERY in sheet/useDocked.ts): a task's card or form is a
+   pane at the end side of the list, not a sheet over it, so the list stays in reach. */
+@media (min-width: 1200px) {
+  .backdrop[data-dock] {
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: 24rem;
+    display: block;
+    background: none;
+    animation: none;
+  }
+  .backdrop[data-dock] .sheet {
+    max-inline-size: none;
+    max-block-size: none;
+    block-size: 100%;
+    padding-block-start: 1rem;
+    border-radius: 0;
+    border-inline-start: 1px solid var(--line);
+    box-shadow: none;
+    animation: none;
+  }
+  .backdrop[data-dock] .sheet-grab {
+    display: none;
+  }
+  .shell:has(.backdrop[data-dock]) {
+    padding-inline-end: 24rem;
+  }
+  .shell:has(.backdrop[data-dock]) .fab {
+    inset-inline-end: 25rem;
+  }
+}
+
 .sheet-heading {
   margin: 0;
   font-size: 1.125rem;
@@ -402,8 +434,9 @@
 }
 .card-actions {
   display: grid;
-  /* wraps into rows of ~4 on a phone, so each tile keeps a roomy, separate touch target */
-  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  /* wraps into rows of 4 on a phone and at most 5 on a wide sheet, so each tile keeps a roomy,
+     separate touch target and the last row is not left with a lone button */
+  grid-template-columns: repeat(auto-fill, minmax(max(4.5rem, calc((100% - 2rem) / 5)), 1fr));
   gap: 0.5rem;
   padding-block: 0.75rem 0.5rem;
   border-block-start: 1px solid var(--line);
