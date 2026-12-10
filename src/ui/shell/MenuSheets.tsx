@@ -1,11 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  ArchiveSheet,
-  BackupSheet,
-  CommandPalette,
-  StatsSheet,
-  TrashSheet,
-} from './lazySheets';
+import { ArchiveSheet, BackupSheet, CommandPalette, StatsSheet, TrashSheet } from './lazySheets';
 import type { TasksScreenProps } from './types';
 import type { ScreenState } from './useScreenState';
 

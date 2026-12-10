@@ -4,12 +4,7 @@ import { useHelpKey, useShortcuts } from '@/ui/shell/useShortcuts';
 
 afterEach(cleanup);
 
-function Probe({
-  onNew = () => {},
-  onSearch = () => {},
-  onHelp = () => {},
-  onPalette = () => {},
-}) {
+function Probe({ onNew = () => {}, onSearch = () => {}, onHelp = () => {}, onPalette = () => {} }) {
   useShortcuts({ onNew, onSearch, onPalette });
   useHelpKey(onHelp);
   return (
