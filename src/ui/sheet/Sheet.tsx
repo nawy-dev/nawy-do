@@ -28,7 +28,10 @@ export function Sheet({ label, onClose, onSubmit, dock = false, children }: Prop
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Escape') return;
+      // Sheets stack (the palette over the details pane): Escape closes only the topmost.
+      const all = document.querySelectorAll('.sheet');
+      if (all[all.length - 1] === sheet.current) onClose();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
