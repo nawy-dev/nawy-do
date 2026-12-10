@@ -52,7 +52,12 @@ describe('the picture of an intention', () => {
     const blob = await renderShareCard(card);
     expect(blob?.type).toBe('image/png');
     expect(drawn).toEqual(
-      expect.arrayContaining(['ناوي تو دو', 'نية اليوم', 'أكلم أمي وأسألها عن الدوا', 'بكرة 5:00 م']),
+      expect.arrayContaining([
+        'ناوي تو دو',
+        'نية اليوم',
+        'أكلم أمي وأسألها عن الدوا',
+        'بكرة 5:00 م',
+      ]),
     );
     expect(drawn).toContain('todo.nawy.app');
   });
