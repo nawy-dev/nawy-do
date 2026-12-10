@@ -265,6 +265,18 @@ test('on a wide screen the details open beside the list, which stays usable', as
   await expect(pane).toBeHidden();
 });
 
+test('Ctrl+K opens the command palette: type, Enter, and the task opens', async ({ page }) => {
+  await add(page, 'مهمة للوحة الأوامر');
+  await page.keyboard.press('Control+K');
+  const box = page.getByRole('combobox');
+  await expect(box).toBeFocused();
+  await box.fill('للوحة');
+  await expect(page.getByRole('option')).toHaveCount(1);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('combobox')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'مهمة للوحة الأوامر' })).toBeVisible();
+});
+
 test('a long press on a row starts selection with it picked', async ({ page }) => {
   await add(page, 'ضغطة طويلة');
   await add(page, 'نية تانية');

@@ -5,7 +5,16 @@ interface Actions {
   onNew: () => void;
   /** «/»: search. */
   onSearch: () => void;
+  /** «Ctrl+K»: the command palette. */
+  onPalette: () => void;
 }
+
+/**
+ * A modal dialog is open. The details pane beside the list is a dialog too, but not a modal one
+ * (the list stays in use), so the keys still work with it open.
+ */
+const modalOpen = (): boolean =>
+  document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
 
 /** A checkbox is an <input> but takes no text, so the row's circle is not «typing». */
 const typing = (el: Element | null): boolean =>
@@ -44,15 +53,21 @@ function undoLast(): boolean {
 }
 
 /**
- * Desktop keyboard shortcuts: N adds a task, / searches, Ctrl+Z undoes the last deletion and
+ * Desktop keyboard shortcuts: N adds a task, / searches, Ctrl+K opens the palette, Ctrl+Z undoes the last deletion and
  * Up/Down walk the rows (Space then completes, Enter opens, as on any focused control). They stay
  * out of the way while typing or while a sheet is open.
  */
-export function useShortcuts({ onNew, onSearch }: Actions): void {
+export function useShortcuts({ onNew, onSearch, onPalette }: Actions): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey) return;
-      if (typing(document.activeElement) || document.querySelector('[role="dialog"]')) return;
+      // `code`, not `key`: it is the same physical K on an Arabic layout. Fine while typing too.
+      if ((e.ctrlKey || e.metaKey) && e.code === 'KeyK' && !e.shiftKey && !modalOpen()) {
+        e.preventDefault();
+        onPalette();
+        return;
+      }
+      if (typing(document.activeElement) || modalOpen()) return;
       if (e.ctrlKey || e.metaKey) {
         // Latin «Z» only: with an Arabic layout the browser reports the Arabic letter, so no undo.
         if (e.key.toLowerCase() === 'z' && !e.shiftKey && undoLast()) e.preventDefault();
@@ -72,7 +87,7 @@ export function useShortcuts({ onNew, onSearch }: Actions): void {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onNew, onSearch]);
+  }, [onNew, onSearch, onPalette]);
 }
 
 /** «?»: opens the shortcuts list. Same rules as the other keys: not while typing or in a sheet. */
@@ -81,7 +96,7 @@ export function useHelpKey(onHelp: () => void): void {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key !== '?' && e.key !== '؟') return;
-      if (typing(document.activeElement) || document.querySelector('[role="dialog"]')) return;
+      if (typing(document.activeElement) || modalOpen()) return;
       e.preventDefault();
       onHelp();
     };

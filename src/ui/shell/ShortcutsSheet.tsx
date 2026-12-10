@@ -11,6 +11,7 @@ const ROWS: [keys: string[], label: MessageKey][] = [
   [['Space'], 'shortcuts.complete'],
   [['Enter'], 'shortcuts.open'],
   [['Ctrl', 'Z'], 'shortcuts.undo'],
+  [['Ctrl', 'K'], 'shortcuts.palette'],
   [['?'], 'shortcuts.help'],
 ];
 

@@ -552,3 +552,62 @@ kbd {
   font-size: 0.85rem;
   text-align: center;
 }
+
+/* ---------- command palette (Ctrl+K) ---------- */
+.palette {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-end: 0.5rem;
+}
+.palette-input {
+  min-block-size: 48px;
+  padding-inline: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.palette-input:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: -1px;
+}
+.palette-list {
+  min-block-size: 14rem;
+  max-block-size: min(22rem, 50dvh);
+  overflow-y: auto;
+}
+.palette-group {
+  margin: 0.5rem 0.75rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.palette-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.palette-item[aria-selected='true'] {
+  background: var(--brand-soft);
+}
+.palette-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-hint {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.palette-empty {
+  margin: 1rem 0.75rem;
+  color: var(--muted);
+}
