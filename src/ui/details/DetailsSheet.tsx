@@ -75,6 +75,7 @@ export function DetailsSheet({ task, lists, today, onSave, newId, onRemove, onCl
     <Sheet
       label={t('details.title')}
       onClose={onClose}
+      dock
       onSubmit={() => {
         // A step typed but not added yet is added on save, so it is never silently lost.
         const pending = newStep.trim();

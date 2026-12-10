@@ -229,6 +229,8 @@ test('the Back button closes a sheet instead of leaving the app', async ({ page 
 });
 
 test('dragging the sheet handle down closes it; a short drag does not', async ({ page }) => {
+  // The bottom sheet (and its handle) is the phone's; a wide screen docks the details instead.
+  await page.setViewportSize({ width: 390, height: 800 });
   await add(page, 'مهمة للسحب');
   await page.getByRole('button', { name: 'تفاصيل: مهمة للسحب' }).click();
   const handle = page.locator('.sheet-grab');
@@ -246,6 +248,21 @@ test('dragging the sheet handle down closes it; a short drag does not', async ({
   await page.mouse.move(x, y + 250, { steps: 8 });
   await page.mouse.up();
   await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('on a wide screen the details open beside the list, which stays usable', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await add(page, 'الأولى');
+  await add(page, 'التانية');
+  await page.getByRole('button', { name: 'تفاصيل: الأولى' }).click();
+  const pane = page.getByRole('dialog');
+  await expect(pane).toHaveAttribute('aria-modal', 'false');
+  await expect(pane.getByRole('heading', { name: 'الأولى' })).toBeVisible();
+  // Not covered by a backdrop: another row opens in the same pane.
+  await page.getByRole('button', { name: 'تفاصيل: التانية' }).click();
+  await expect(pane.getByRole('heading', { name: 'التانية' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(pane).toBeHidden();
 });
 
 test('a long press on a row starts selection with it picked', async ({ page }) => {

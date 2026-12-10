@@ -20,6 +20,8 @@ interface Props {
   sort?: SortState;
   /** Selection mode: the row is picked instead of completed, starred or opened. */
   pick?: { on: boolean; onToggle: () => void };
+  /** Its details are open beside the list. */
+  open?: boolean;
   /** The last open task the view shows: finishing it clears the view, which earns the big moment. */
   last?: boolean;
 }
@@ -38,6 +40,7 @@ export function TaskRow({
   onLongPress,
   sort,
   pick,
+  open,
   last,
 }: Props) {
   const i18n = useI18n();
@@ -69,7 +72,14 @@ export function TaskRow({
     <li
       ref={sort?.rowRef}
       style={sort?.style}
-      className={['row', done && 'done', leaving && 'leaving', sort?.dragging && 'dragging']
+      aria-current={open ? 'true' : undefined}
+      className={[
+        'row',
+        done && 'done',
+        leaving && 'leaving',
+        sort?.dragging && 'dragging',
+        open && 'open',
+      ]
         .filter(Boolean)
         .join(' ')}
     >

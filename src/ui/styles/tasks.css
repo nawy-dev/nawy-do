@@ -37,6 +37,9 @@
 .row:hover .row-slide {
   background: var(--hover);
 }
+.row.open .row-slide {
+  background: color-mix(in srgb, var(--brand) 10%, var(--card));
+}
 .hit {
   display: grid;
   place-items: center;

@@ -1,5 +1,6 @@
 import { useEffect, type FormEvent, type ReactNode } from 'react';
 import { useBackClose } from './useBackClose';
+import { useDocked } from './useDocked';
 import { useFocusTrap } from './useFocusTrap';
 import { useSwipeClose } from './useSwipeClose';
 
@@ -9,14 +10,18 @@ interface Props {
   onClose: () => void;
   /** When given, the content is a `<form>` and this is its submit handler (default prevented). */
   onSubmit?: () => void;
+  /** On a wide screen this sheet is a pane beside the list, not a modal on top of it. */
+  dock?: boolean;
   children: ReactNode;
 }
 
 /**
  * The one bottom sheet (a centred card on wide screens). Closes on backdrop tap, Escape, the
- * system Back button, or a drag down from the handle.
+ * system Back button, or a drag down from the handle. A `dock` sheet on a very wide screen is a pane
+ * beside the list instead: not modal, so the list stays usable, and no focus trap.
  */
-export function Sheet({ label, onClose, onSubmit, children }: Props) {
+export function Sheet({ label, onClose, onSubmit, dock = false, children }: Props) {
+  const docked = useDocked(dock);
   useBackClose(onClose);
   const { sheet, grab } = useSwipeClose(onClose);
   const trap = useFocusTrap<HTMLDivElement>();
@@ -44,7 +49,11 @@ export function Sheet({ label, onClose, onSubmit, children }: Props) {
   );
 
   return (
-    <div className="backdrop" onClick={onClose}>
+    <div
+      className="backdrop"
+      data-dock={docked ? '' : undefined}
+      onClick={docked ? undefined : onClose}
+    >
       <div
         ref={(node) => {
           sheet.current = node;
@@ -52,9 +61,9 @@ export function Sheet({ label, onClose, onSubmit, children }: Props) {
         }}
         className="sheet"
         tabIndex={-1}
-        onKeyDown={trap.onKeyDown}
+        onKeyDown={docked ? undefined : trap.onKeyDown}
         role="dialog"
-        aria-modal="true"
+        aria-modal={!docked}
         aria-label={label}
         onClick={(e) => e.stopPropagation()}
       >
