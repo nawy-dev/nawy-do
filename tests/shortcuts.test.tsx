@@ -4,8 +4,8 @@ import { useHelpKey, useShortcuts } from '@/ui/shell/useShortcuts';
 
 afterEach(cleanup);
 
-function Probe({ onNew = () => {}, onSearch = () => {}, onHelp = () => {} }) {
-  useShortcuts({ onNew, onSearch });
+function Probe({ onNew = () => {}, onSearch = () => {}, onHelp = () => {}, onPalette = () => {} }) {
+  useShortcuts({ onNew, onSearch, onPalette });
   useHelpKey(onHelp);
   return (
     <div>
@@ -91,9 +91,50 @@ describe('keyboard shortcuts', () => {
     render(<Probe onNew={onNew} />);
     const dialog = document.createElement('div');
     dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
     document.body.append(dialog);
     press('n');
     expect(onNew).not.toHaveBeenCalled();
+    dialog.remove();
+  });
+
+  it('keeps working with the details pane open beside the list (a dialog that is not modal)', () => {
+    const onNew = vi.fn();
+    render(<Probe onNew={onNew} />);
+    const pane = document.createElement('div');
+    pane.setAttribute('role', 'dialog');
+    pane.setAttribute('aria-modal', 'false');
+    document.body.append(pane);
+    press('n');
+    expect(onNew).toHaveBeenCalledTimes(1);
+    pane.remove();
+  });
+
+  it('Ctrl+K (or Cmd+K) opens the palette, by physical key, even while typing', () => {
+    const onPalette = vi.fn();
+    const { getByLabelText } = render(<Probe onPalette={onPalette} />);
+    expect(fireEvent.keyDown(window, { key: 'k', code: 'KeyK', ctrlKey: true })).toBe(false);
+    // An Arabic layout reports the Arabic letter, but the same physical key.
+    fireEvent.keyDown(window, { key: 'ل', code: 'KeyK', metaKey: true });
+    expect(onPalette).toHaveBeenCalledTimes(2);
+    getByLabelText('field').focus();
+    fireEvent.keyDown(window, { key: 'k', code: 'KeyK', ctrlKey: true });
+    expect(onPalette).toHaveBeenCalledTimes(3);
+    // Not a plain K, and not Ctrl+Shift+K (the browser's own).
+    fireEvent.keyDown(window, { key: 'k', code: 'KeyK' });
+    fireEvent.keyDown(window, { key: 'K', code: 'KeyK', ctrlKey: true, shiftKey: true });
+    expect(onPalette).toHaveBeenCalledTimes(3);
+  });
+
+  it('Ctrl+K does nothing while a modal sheet is open (the palette itself is one)', () => {
+    const onPalette = vi.fn();
+    render(<Probe onPalette={onPalette} />);
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    document.body.append(dialog);
+    fireEvent.keyDown(window, { key: 'k', code: 'KeyK', ctrlKey: true });
+    expect(onPalette).not.toHaveBeenCalled();
     dialog.remove();
   });
 
@@ -110,6 +151,7 @@ describe('keyboard shortcuts', () => {
     getByLabelText('field').blur();
     const dialog = document.createElement('div');
     dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
     document.body.append(dialog);
     press('?');
     expect(onHelp).toHaveBeenCalledTimes(2);

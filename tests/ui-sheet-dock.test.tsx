@@ -64,6 +64,27 @@ describe('a docked sheet', () => {
   });
 });
 
+describe('Escape with sheets stacked', () => {
+  it('closes only the top one', () => {
+    wide(true);
+    const below = vi.fn();
+    const above = vi.fn();
+    render(
+      <>
+        <Sheet label="below" onClose={below} dock>
+          <p>a</p>
+        </Sheet>
+        <Sheet label="above" onClose={above}>
+          <p>b</p>
+        </Sheet>
+      </>,
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(above).toHaveBeenCalledTimes(1);
+    expect(below).not.toHaveBeenCalled();
+  });
+});
+
 describe('the open task in the list', () => {
   it('is marked, and only that one', () => {
     const row = (open: boolean) => (

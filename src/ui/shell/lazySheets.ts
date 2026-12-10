@@ -13,6 +13,9 @@ export const BackupSheet = lazy(() =>
 export const ExportSheet = lazy(() =>
   import('./ExportSheet').then((m) => ({ default: m.ExportSheet })),
 );
+export const CommandPalette = lazy(() =>
+  import('./CommandPalette').then((m) => ({ default: m.CommandPalette })),
+);
 export const ShortcutsSheet = lazy(() =>
   import('./ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })),
 );

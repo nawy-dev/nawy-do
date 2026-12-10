@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArchiveSheet, BackupSheet, StatsSheet, TrashSheet } from './lazySheets';
+import { ArchiveSheet, BackupSheet, CommandPalette, StatsSheet, TrashSheet } from './lazySheets';
 import type { TasksScreenProps } from './types';
 import type { ScreenState } from './useScreenState';
 
@@ -8,7 +8,7 @@ interface Props {
   ui: ScreenState;
 }
 
-/** The sheets behind the side menu: statistics, the archive, the trash and «بياناتي». Inside a Suspense. */
+/** The sheets behind the side menu (statistics, the archive, the trash, «بياناتي») and the palette. Inside a Suspense. */
 export function MenuSheets({ p, ui }: Props): ReactNode {
   return (
     <>
@@ -40,6 +40,7 @@ export function MenuSheets({ p, ui }: Props): ReactNode {
           onClose={() => ui.setTrashOpen(false)}
         />
       )}
+      {ui.paletteOpen && <CommandPalette p={p} ui={ui} />}
       {ui.dataOpen && <BackupSheet {...p.data} onClose={() => ui.setDataOpen(false)} />}
     </>
   );

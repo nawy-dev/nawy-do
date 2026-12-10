@@ -1,4 +1,4 @@
-import { useEffect, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { useBackClose } from './useBackClose';
 import { useDocked } from './useDocked';
 import { useFocusTrap } from './useFocusTrap';
@@ -25,10 +25,14 @@ export function Sheet({ label, onClose, onSubmit, dock = false, children }: Prop
   useBackClose(onClose);
   const { sheet, grab } = useSwipeClose(onClose);
   const trap = useFocusTrap<HTMLDivElement>();
+  const self = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Escape') return;
+      // Sheets stack (the palette over the details pane): Escape closes only the topmost.
+      const all = document.querySelectorAll('.sheet');
+      if (all[all.length - 1] === self.current) onClose();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -56,6 +60,7 @@ export function Sheet({ label, onClose, onSubmit, dock = false, children }: Prop
     >
       <div
         ref={(node) => {
+          self.current = node;
           sheet.current = node;
           trap.ref.current = node;
         }}

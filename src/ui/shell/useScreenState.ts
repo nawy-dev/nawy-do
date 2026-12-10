@@ -25,12 +25,17 @@ export function useScreenState(startAdding = false, addRequest = 0) {
     if (addRequest > 0) setAdding(true);
   }, [addRequest]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   // `null` is off. While on, results come from ALL tasks, not just the current view.
   const [query, setQuery] = useState<string | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
 
   const toggleSearch = () => setQuery((q) => (q === null ? '' : null));
-  useShortcuts({ onNew: () => setAdding(true), onSearch: toggleSearch });
+  useShortcuts({
+    onNew: () => setAdding(true),
+    onSearch: toggleSearch,
+    onPalette: () => setPaletteOpen(true),
+  });
   const openMenuSheet = (name: MenuSheet) =>
     ({ stats: setStatsOpen, archive: setArchiveOpen, trash: setTrashOpen })[name](true);
 
@@ -54,6 +59,8 @@ export function useScreenState(startAdding = false, addRequest = 0) {
     setAdding,
     menuOpen,
     setMenuOpen,
+    paletteOpen,
+    setPaletteOpen,
     query,
     searching: query !== null && query.trim() !== '',
     picked,
