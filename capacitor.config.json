@@ -1,6 +1,6 @@
 {
   "appId": "todo.nawy.app",
-  "appName": "ناوي دو",
+  "appName": "ناوي تو دو",
   "webDir": "dist",
   "android": { "allowMixedContent": false },
   "plugins": {

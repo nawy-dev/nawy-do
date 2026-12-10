@@ -191,7 +191,7 @@ test('serves a web app manifest that names the product', async ({ page, request 
     icons: unknown[];
     screenshots: { src: string; form_factor: string }[];
   };
-  expect(manifest.name).toBe('ناوي دو');
+  expect(manifest.name).toBe('ناوي تو دو');
   expect(manifest.dir).toBe('rtl');
   expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
   // The install dialog's pictures: both form factors, and every file is really served.

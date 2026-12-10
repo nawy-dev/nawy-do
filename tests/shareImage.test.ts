@@ -3,7 +3,7 @@ import type { ShareCard } from '@/core/model';
 import { renderShareCard, shareCardImage } from '@/app/shareImage';
 
 const card: ShareCard = {
-  brand: 'ناوي دو',
+  brand: 'ناوي تو دو',
   caption: 'نية اليوم',
   title: 'أكلم أمي وأسألها عن الدوا',
   detail: 'بكرة 5:00 م',
@@ -52,7 +52,12 @@ describe('the picture of an intention', () => {
     const blob = await renderShareCard(card);
     expect(blob?.type).toBe('image/png');
     expect(drawn).toEqual(
-      expect.arrayContaining(['ناوي دو', 'نية اليوم', 'أكلم أمي وأسألها عن الدوا', 'بكرة 5:00 م']),
+      expect.arrayContaining([
+        'ناوي تو دو',
+        'نية اليوم',
+        'أكلم أمي وأسألها عن الدوا',
+        'بكرة 5:00 م',
+      ]),
     );
     expect(drawn).toContain('todo.nawy.app');
   });

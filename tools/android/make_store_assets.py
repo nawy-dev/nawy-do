@@ -50,7 +50,7 @@ body {{ width:1024px; height:500px; }}
 .t {{ position:absolute; right:70px; top:110px; width:540px; text-align:right; }}
 h1 {{ font-size:84px; line-height:1.2; }} p {{ font-size:36px; margin-top:18px; }}
 img {{ position:absolute; left:120px; top:46px; width:290px; border-radius:30px 30px 0 0; }}
-</style><div class="t"><h1>ناوي دو</h1><p>ناوي تعمل إيه؟<br>مهامك على جهازك، بخصوصية</p></div>
+</style><div class="t"><h1>ناوي تو دو</h1><p>ناوي تعمل إيه؟<br>مهامك على جهازك، بخصوصية</p></div>
 <img src="{data_uri('android-10-rows')}">"""
 
 

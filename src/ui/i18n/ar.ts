@@ -13,7 +13,7 @@ export const ar = {
   'view.starred': 'المفضلة',
   'view.scheduled': 'مجدولة',
   'nav.newList': 'قائمة جديدة',
-  'app.name': 'ناوي دو',
+  'app.name': 'ناوي تو دو',
   'app.prompt': 'ناوي تعمل إيه؟',
 
   // Title bar and menu
@@ -90,7 +90,7 @@ export const ar = {
   'notice.later': 'بعدين',
   'notice.backup': 'عدّى وقت من آخر نسخة احتياطية. خُد نسخة تحفظها بره الجهاز.',
   'notice.backupDo': 'خُد نسخة',
-  'notice.update': 'في نسخة جديدة من ناوي دو.',
+  'notice.update': 'في نسخة جديدة من ناوي تو دو.',
   'notice.updateDo': 'حدّث',
   'notice.writeFailed': 'مقدرتش أحفظ التغيير الأخير. جرّب تاني.',
   'notice.storageFailed': 'مش قادر أفتح التخزين على الجهاز. لو فاتح تصفح خاص جرّب نافذة عادية.',
@@ -218,7 +218,7 @@ export const ar = {
   'backup.restoredNone': 'النسخة دي موجودة عندك بالفعل.',
   'backup.restored': 'رجّعت {changed} عنصر من النسخة. بياناتك الحالية اتدمجت معاها.',
   'backup.err.badFile': 'الملف مش ملف نسخة احتياطية سليم.',
-  'backup.err.wrongApp': 'الملف ده مش من ناوي دو.',
+  'backup.err.wrongApp': 'الملف ده مش من ناوي تو دو.',
   'backup.err.newer': 'الملف من نسخة أحدث من التطبيق. حدّث التطبيق وجرّب تاني.',
   'backup.err.big': 'الملف كبير أكتر من اللازم.',
   'backup.err.failed': 'حصلت مشكلة وماحفظتش حاجة. جرّب تاني.',

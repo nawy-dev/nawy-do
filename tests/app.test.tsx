@@ -26,7 +26,7 @@ async function addIntention(title: string) {
 describe('App', () => {
   it('shows the name, the prompt and an honest empty state', async () => {
     render(<App db={db} now={now} today={today} />);
-    expect(screen.getByText('ناوي دو')).toBeTruthy();
+    expect(screen.getByText('ناوي تو دو')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'نية جديدة' })).toBeTruthy();
     await screen.findByText(/مفيش نوايا/);
   });
@@ -330,10 +330,10 @@ describe('update banner', () => {
   it('shows only when a new version is waiting and applies it on click', async () => {
     const { updateSignal } = await import('@/app/updateSignal');
     render(<App db={db} now={now} today={today} />);
-    expect(screen.queryByText('في نسخة جديدة من ناوي دو.')).toBeNull();
+    expect(screen.queryByText('في نسخة جديدة من ناوي تو دو.')).toBeNull();
     let applied = 0;
     act(() => updateSignal.set(() => applied++));
-    await screen.findByText('في نسخة جديدة من ناوي دو.');
+    await screen.findByText('في نسخة جديدة من ناوي تو دو.');
     fireEvent.click(screen.getByRole('button', { name: 'حدّث' }));
     expect(applied).toBe(1);
     act(() => updateSignal.set(undefined));

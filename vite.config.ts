@@ -22,8 +22,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'ناوي دو',
-        short_name: 'ناوي دو',
+        name: 'ناوي تو دو',
+        short_name: 'ناوي تو دو',
         description: 'ناوي تعمل إيه؟ مهامك على جهازك، وتشتغل بلا إنترنت.',
         lang: 'ar',
         dir: 'rtl',
