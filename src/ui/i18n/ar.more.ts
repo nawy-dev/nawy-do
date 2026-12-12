@@ -138,4 +138,8 @@ export const arMore = {
   'snooze.tonight': 'الليلة',
   'snooze.tomorrow': 'بكرة',
   'snooze.nextWeek': 'الأسبوع الجاي',
+  'drawer.font': 'حجم الخط',
+  'font.normal': 'عادي',
+  'font.large': 'كبير',
+  'font.larger': 'أكبر',
 } as const;

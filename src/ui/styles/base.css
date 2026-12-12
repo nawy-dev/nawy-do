@@ -13,6 +13,13 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+/* Text size (Settings → Text size, ADR 0064): the root size scales every rem-based size. */
+html[data-font='large'] {
+  font-size: 112.5%;
+}
+html[data-font='larger'] {
+  font-size: 125%;
+}
 body {
   margin: 0;
   background: var(--page);

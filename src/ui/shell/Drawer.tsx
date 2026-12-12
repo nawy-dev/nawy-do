@@ -12,6 +12,7 @@ import {
   StatsIcon,
   TrashIcon,
 } from '../primitives';
+import { FONT_SIZES, loadFontSize, setFontSize } from '../fontSize';
 import { loadTheme, setTheme, THEMES } from '../theme';
 import { useBackClose } from '../sheet/useBackClose';
 import { useDrawerSwipe } from '../sheet/useDrawerSwipe';
@@ -76,6 +77,7 @@ const NAMES: Record<Lang, string> = { ar: 'العربية', en: 'English' };
 export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
   const { t, num, lang, setLang } = useI18n();
   const [theme, setThemeState] = useState(loadTheme);
+  const [font, setFontState] = useState(loadFontSize);
   const [celebrating, setCelebrating] = useState(loadCelebrate);
   useBackClose(onClose);
   const trap = useFocusTrap<HTMLDivElement>();
@@ -117,6 +119,15 @@ export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
           onChange={(v) => {
             setThemeState(v);
             setTheme(v);
+          }}
+        />
+        <Segmented
+          label={t('drawer.font')}
+          value={font}
+          options={FONT_SIZES.map((v) => ({ value: v, text: t(`font.${v}`) }))}
+          onChange={(v) => {
+            setFontState(v);
+            setFontSize(v);
           }}
         />
         {setLang && (
