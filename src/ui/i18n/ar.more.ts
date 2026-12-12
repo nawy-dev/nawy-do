@@ -102,6 +102,8 @@ export const arMore = {
   'rowmenu.reopen': 'إلغاء الإنجاز',
   'rowmenu.star': 'تمييز بنجمة',
   'rowmenu.unstar': 'إزالة النجمة',
+  'empty.add': 'أضف نية',
+  'notice.retry': 'جرّب تاني',
   'palette.title': 'لوحة الأوامر',
   'palette.placeholder': 'اكتب أمر أو ابحث في نواياك',
   'palette.commands': 'أوامر',

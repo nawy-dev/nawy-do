@@ -279,6 +279,11 @@ test('a tablet in landscape docks the details too, a portrait one keeps the shee
   await expect(page.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
 });
 
+test('the empty main view has a button that opens the add sheet', async ({ page }) => {
+  await page.getByRole('button', { name: 'أضف نية' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
+
 test('Ctrl+K opens the command palette: type, Enter, and the task opens', async ({ page }) => {
   await add(page, 'مهمة للوحة الأوامر');
   await page.keyboard.press('Control+K');

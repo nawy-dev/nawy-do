@@ -95,12 +95,12 @@ export const en: Record<MessageKey, string> = {
 
   'empty.allDone': 'All tasks completed',
   'empty.allDoneSub': 'Nice work!',
-  'empty.main': 'No tasks yet. Write your first one in the add field.',
-  'empty.list': 'This list is empty. Write its first task in the add field.',
+  'empty.main': 'No tasks yet. Start with your first one.',
+  'empty.list': 'This list is empty. Start with its first task.',
   'empty.starred': 'No starred tasks. Tap the star next to any task.',
   'empty.search': 'No results. Try another word.',
   'empty.scheduled': 'No tasks with a date. Open one and pick a day.',
-  'empty.today': 'Nothing due today. Write a task in the add field and it will be set for today.',
+  'empty.today': 'Nothing due today. Any task you add here is set for today.',
 
   'group.overdue': 'Overdue',
   'group.today': 'Today',

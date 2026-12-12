@@ -106,6 +106,8 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'rowmenu.reopen': 'Mark as not done',
   'rowmenu.star': 'Star',
   'rowmenu.unstar': 'Remove star',
+  'empty.add': 'Add a task',
+  'notice.retry': 'Try again',
   'palette.title': 'Command palette',
   'palette.placeholder': 'Type a command or search your tasks',
   'palette.commands': 'Commands',

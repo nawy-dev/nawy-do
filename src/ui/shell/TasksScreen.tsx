@@ -17,6 +17,7 @@ import { ExportSheet } from './lazySheets';
 import { RemovedToast } from './RemovedToast';
 import { MenuSheets } from './MenuSheets';
 import { InputBar } from './InputBar';
+import { LoadState } from './LoadState';
 import { Notices } from './Notices';
 import { TaskSheets } from './TaskSheets';
 import { ListSheets } from './ListSheets';
@@ -114,18 +115,8 @@ export function TasksScreen(p: TasksScreenProps) {
       <main className="main" ref={main}>
         <Notices p={p} onOpenData={openData} />
         <div className="pager" ref={pager}>
-          {p.failed ? (
-            <div className="card">
-              {header}
-              <p className="status" role="alert">
-                {t('notice.storageFailed')}
-              </p>
-            </div>
-          ) : !p.ready ? (
-            <div className="card">
-              {header}
-              <p className="status">{t('notice.loading')}</p>
-            </div>
+          {p.failed || !p.ready ? (
+            <LoadState header={header} failed={p.failed} />
           ) : (
             <Tasks
               tasks={visible}
@@ -144,6 +135,7 @@ export function TasksScreen(p: TasksScreenProps) {
               onPick={ui.pick}
               header={header}
               openId={editing?.id}
+              onAdd={() => ui.setAdding(true)}
               onMenu={(task, x, y) => ui.setRowMenu({ taskId: task.id, x, y })}
             />
           )}
