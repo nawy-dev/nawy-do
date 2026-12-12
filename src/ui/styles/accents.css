@@ -1,0 +1,32 @@
+/* Accent colour (Settings → Accent colour, ADR 0065). Each choice sets the --acc-* tokens that
+   tokens.css reads: light (--acc-brand/-soft) and dark (--acc-d-*) steps. Every step keeps text
+   contrast ≥ 4.5:1 (white on brand, brand on page/card/soft, on-brand on dark brand). Blue is the
+   default, with no attribute. */
+html[data-accent='green'] {
+  --acc-brand: #1b7a3e;
+  --acc-soft: #e1f4e7;
+  --acc-d-brand: #8fd9a0;
+  --acc-d-soft: #0f5132;
+  --acc-d-on: #073b1f;
+}
+html[data-accent='purple'] {
+  --acc-brand: #6b46d6;
+  --acc-soft: #ece6ff;
+  --acc-d-brand: #cdb8ff;
+  --acc-d-soft: #4a2fa0;
+  --acc-d-on: #2c1670;
+}
+html[data-accent='teal'] {
+  --acc-brand: #097068;
+  --acc-soft: #dcf3f0;
+  --acc-d-brand: #7ddcd0;
+  --acc-d-soft: #0b5a52;
+  --acc-d-on: #04403a;
+}
+html[data-accent='rose'] {
+  --acc-brand: #b92a62;
+  --acc-soft: #fde4ee;
+  --acc-d-brand: #ffb0cc;
+  --acc-d-soft: #8e1f4d;
+  --acc-d-on: #5c1030;
+}

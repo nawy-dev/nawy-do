@@ -146,4 +146,10 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'font.normal': 'Normal',
   'font.large': 'Large',
   'font.larger': 'Larger',
+  'drawer.accent': 'Accent colour',
+  'accent.blue': 'Blue',
+  'accent.green': 'Green',
+  'accent.purple': 'Purple',
+  'accent.teal': 'Teal',
+  'accent.rose': 'Rose',
 };

@@ -17,6 +17,9 @@
         var t = localStorage.getItem('nawy-do:theme');
         if (t === 'light' || t === 'dark' || t === 'black')
           document.documentElement.setAttribute('data-theme', t);
+        var a = localStorage.getItem('nawy-do:accent');
+        if (/^(green|purple|teal|rose)$/.test(a))
+          document.documentElement.setAttribute('data-accent', a);
         var f = localStorage.getItem('nawy-do:font');
         if (f === 'large' || f === 'larger') document.documentElement.setAttribute('data-font', f);
       } catch (e) {}

@@ -595,3 +595,36 @@ html {
   font-size: 0.8125rem;
   text-align: center;
 }
+
+/* Accent swatches: mid-tone fills that read on light and dark; the ring marks the chosen one. */
+.swatches {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.swatch {
+  inline-size: 40px;
+  block-size: 40px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.swatch[aria-checked='true'] {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.swatch[data-accent='blue'] {
+  --sw: #3d7bff;
+}
+.swatch[data-accent='green'] {
+  --sw: #2e9e5b;
+}
+.swatch[data-accent='purple'] {
+  --sw: #8b6be8;
+}
+.swatch[data-accent='teal'] {
+  --sw: #1aa597;
+}
+.swatch[data-accent='rose'] {
+  --sw: #e04a86;
+}
