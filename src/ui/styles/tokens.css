@@ -9,7 +9,7 @@
   /* Light theme: the design-system brand (#3D7BFF) and danger (#D64545) reach only 3.6:1 and 4.1:1
      as text, and white on brand 3.8:1; these darker steps reach ≥ 4.5:1 (WCAG AA). To be
      proposed upstream to nawy-dev/design-system; see DESIGN-SYSTEM-CONFORMANCE. */
-  --brand: #2a60d8;
+  --brand: var(--acc-brand, #2a60d8);
   --danger: #c03636;
   --ill-accent: var(--brand);
   --ill-line: #3f3d56;
@@ -17,10 +17,11 @@
   --ill-soft: #f2f2f2;
   --ill-paper: #ffffff;
   --hover: #eef2f8;
-  --brand-soft: #e4edff;
+  --brand-soft: var(--acc-soft, #e4edff);
   --on-brand: #ffffff;
   --radius: var(--nawy-radius-lg);
 }
+/* Accent colour (accents.css) sets the --acc-* tokens these read; blue is the fallback. */
 /* Dark follows the OS or the Appearance setting. Neutral greys (no blue cast) after the Material 3 /
    Google dark palette: page #131314, cards #1e1f20, text #e3e3e3, primary #a8c7fa. */
 @media (prefers-color-scheme: dark) {
@@ -34,9 +35,9 @@
     --nawy-color-border: #444746;
     --nawy-color-overlay: rgb(0 0 0 / 64%);
     --hover: #282a2c;
-    --brand-soft: #0842a0;
-    --on-brand: #062e6f;
-    --brand: #a8c7fa;
+    --brand-soft: var(--acc-d-soft, #0842a0);
+    --on-brand: var(--acc-d-on, #062e6f);
+    --brand: var(--acc-d-brand, #a8c7fa);
     --danger: #f28b82;
     --ill-line: #9aa0a6;
     --ill-mid: #3c4043;
@@ -55,9 +56,9 @@
   --nawy-color-border: #444746;
   --nawy-color-overlay: rgb(0 0 0 / 64%);
   --hover: #282a2c;
-  --brand-soft: #0842a0;
-  --on-brand: #062e6f;
-  --brand: #a8c7fa;
+  --brand-soft: var(--acc-d-soft, #0842a0);
+  --on-brand: var(--acc-d-on, #062e6f);
+  --brand: var(--acc-d-brand, #a8c7fa);
   --danger: #f28b82;
   --ill-line: #9aa0a6;
   --ill-mid: #3c4043;
@@ -76,9 +77,9 @@
   --nawy-color-border: #333333;
   --nawy-color-overlay: rgb(0 0 0 / 72%);
   --hover: #1c1c1c;
-  --brand-soft: #0842a0;
-  --on-brand: #062e6f;
-  --brand: #a8c7fa;
+  --brand-soft: var(--acc-d-soft, #0842a0);
+  --on-brand: var(--acc-d-on, #062e6f);
+  --brand: var(--acc-d-brand, #a8c7fa);
   --danger: #f28b82;
   --ill-line: #9aa0a6;
   --ill-mid: #2b2b2b;

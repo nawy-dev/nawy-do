@@ -12,6 +12,7 @@ import {
   StatsIcon,
   TrashIcon,
 } from '../primitives';
+import { AccentPicker } from './AccentPicker';
 import { FONT_SIZES, loadFontSize, setFontSize } from '../fontSize';
 import { loadTheme, setTheme, THEMES } from '../theme';
 import { useBackClose } from '../sheet/useBackClose';
@@ -121,6 +122,7 @@ export function Drawer({ onClose, onData, onOpen, counts, offers }: Props) {
             setTheme(v);
           }}
         />
+        <AccentPicker />
         <Segmented
           label={t('drawer.font')}
           value={font}

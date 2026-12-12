@@ -142,4 +142,10 @@ export const arMore = {
   'font.normal': 'عادي',
   'font.large': 'كبير',
   'font.larger': 'أكبر',
+  'drawer.accent': 'لون التطبيق',
+  'accent.blue': 'أزرق',
+  'accent.green': 'أخضر',
+  'accent.purple': 'بنفسجي',
+  'accent.teal': 'تركواز',
+  'accent.rose': 'وردي',
 } as const;
