@@ -314,6 +314,68 @@
 .grip:hover {
   background: var(--hover);
 }
+/* The «⋯» that opens the quick-action menu: for a mouse only (touch has the long press and the
+   card), shown on hover or focus like the re-order handle. */
+.row-more {
+  display: none;
+}
+@media (hover: hover) {
+  .row-more {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    flex: none;
+    opacity: 0;
+  }
+  .row-more svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: currentColor;
+  }
+  .row-more:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .row:hover .row-more,
+  .row-more:focus-visible {
+    opacity: 1;
+  }
+}
+.row-menu {
+  position: fixed;
+  z-index: 20;
+  min-inline-size: 12rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem;
+  background: var(--nawy-color-surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.22);
+  animation: menu-in 0.12s ease-out;
+}
+.row-menu button {
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--nawy-font-size-md);
+  text-align: start;
+}
+.row-menu button:hover,
+.row-menu button:focus-visible {
+  background: var(--hover);
+}
+.row-menu button.danger {
+  color: var(--danger);
+}
 /* On a mouse the handle appears on hover/focus; on touch it is always there. */
 @media (hover: hover) {
   .grip {

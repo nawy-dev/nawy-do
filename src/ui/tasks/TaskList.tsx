@@ -37,6 +37,8 @@ interface Props {
   header?: ReactNode;
   /** The task whose details are open beside the list (marked in the list). */
   openId?: string | undefined;
+  /** A row's quick-action menu was asked for, at this place on the screen. */
+  onMenu?: (task: Task, x: number, y: number) => void;
 }
 
 export function TaskList({
@@ -54,6 +56,7 @@ export function TaskList({
   onPick,
   header,
   openId,
+  onMenu,
 }: Props) {
   const { t, num } = useI18n();
   useWarmCelebration();
@@ -81,6 +84,7 @@ export function TaskList({
       onStar={onStar}
       onOpen={onOpen}
       onLongPress={onLongPress}
+      onMenu={onMenu}
       sort={sort}
       open={t.id === openId}
       pick={picked && onPick ? { on: picked.has(t.id), onToggle: () => onPick(t.id) } : undefined}
