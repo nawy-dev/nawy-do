@@ -115,8 +115,9 @@ export default defineConfig({
         navigateFallback: 'index.html',
         // The privacy page is its own static page: without this the worker would answer it with the app.
         navigateFallbackDenylist: [/privacy\.html$/],
-        // Store screenshots are for the install dialog only: not worth precaching.
-        globIgnores: ['screenshots/**'],
+        // Store screenshots are for the install dialog only, and the OG cover is for
+        // link-preview crawlers only: neither is worth precaching.
+        globIgnores: ['screenshots/**', 'og-cover.png'],
         cleanupOutdatedCaches: true,
         // Tapping a due-time notification opens the app (public/sw-notify.js).
         importScripts: ['sw-notify.js'],
