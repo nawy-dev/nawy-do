@@ -147,13 +147,17 @@
   }
 }
 
-/* Very wide screens (keep in step with DOCK_QUERY in sheet/useDocked.ts): a task's card or form is a
-   pane at the end side of the list, not a sheet over it, so the list stays in reach. */
-@media (min-width: 1200px) {
+/* Wide screens, a tablet in landscape up (keep in step with DOCK_QUERY in sheet/useDocked.ts): a
+   task's card or form is a pane at the end side of the list, not a sheet over it, so the list stays
+   in reach. The pane is a little wider where the screen allows. */
+@media (min-width: 1024px) {
+  :root {
+    --pane: 22rem;
+  }
   .backdrop[data-dock] {
     inset-block: 0;
     inset-inline: auto 0;
-    inline-size: 24rem;
+    inline-size: var(--pane);
     display: block;
     background: none;
     animation: none;
@@ -172,10 +176,15 @@
     display: none;
   }
   .shell:has(.backdrop[data-dock]) {
-    padding-inline-end: 24rem;
+    padding-inline-end: var(--pane);
   }
   .shell:has(.backdrop[data-dock]) .fab {
-    inset-inline-end: 25rem;
+    inset-inline-end: calc(var(--pane) + 1rem);
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --pane: 24rem;
   }
 }
 

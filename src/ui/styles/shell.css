@@ -271,6 +271,17 @@ h2 {
   }
 }
 
+/* A tablet (up to the very wide layout): a slimmer side menu, so a task's details pane (see
+   details.css) can sit beside the list from 1024px. */
+@media (min-width: 880px) and (max-width: 1199.98px) {
+  .shell {
+    grid-template-columns: 14rem 1fr;
+  }
+  .side-head {
+    padding-inline: 1rem;
+  }
+}
+
 /* ---------- title row ---------- */
 .title-row {
   display: flex;

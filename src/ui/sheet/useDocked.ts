@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /** Wide enough for the list and a details pane side by side: keep in step with `details.css`. */
-export const DOCK_QUERY = '(min-width: 1200px)';
+export const DOCK_QUERY = '(min-width: 1024px)';
 
 /**
  * Whether a sheet that asked to be docked (`enabled`) is shown as a side pane right now: on a wide

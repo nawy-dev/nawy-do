@@ -265,6 +265,20 @@ test('on a wide screen the details open beside the list, which stays usable', as
   await expect(pane).toBeHidden();
 });
 
+test('a tablet in landscape docks the details too, a portrait one keeps the sheet', async ({
+  page,
+}) => {
+  await add(page, 'مهمة التابلت');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.getByRole('button', { name: 'تفاصيل: مهمة التابلت' }).click();
+  await expect(page.getByRole('dialog')).toHaveAttribute('aria-modal', 'false');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.getByRole('button', { name: 'تفاصيل: مهمة التابلت' }).click();
+  await expect(page.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
+});
+
 test('Ctrl+K opens the command palette: type, Enter, and the task opens', async ({ page }) => {
   await add(page, 'مهمة للوحة الأوامر');
   await page.keyboard.press('Control+K');
