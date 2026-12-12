@@ -12,10 +12,10 @@ import {
   type Task,
 } from '@/core/model';
 import { useWarmCelebration } from '../celebrate';
-import { Illustration, type IllustrationName } from '../illustrations';
 import { useI18n } from '../i18n';
 import { ChevronIcon } from '../primitives';
 import { SortableItem, SortableList, type SortState } from '../sortable';
+import { Empty } from './Empty';
 import { TaskRow } from './TaskRow';
 
 interface Props {
@@ -37,6 +37,8 @@ interface Props {
   header?: ReactNode;
   /** The task whose details are open beside the list (marked in the list). */
   openId?: string | undefined;
+  /** Offered in an empty view where adding makes sense (the main view, a list, today). */
+  onAdd?: () => void;
   /** A row's quick-action menu was asked for, at this place on the screen. */
   onMenu?: (task: Task, x: number, y: number) => void;
 }
@@ -57,6 +59,7 @@ export function TaskList({
   header,
   openId,
   onMenu,
+  onAdd,
 }: Props) {
   const { t, num } = useI18n();
   useWarmCelebration();
@@ -140,7 +143,9 @@ export function TaskList({
     ];
     lastId = left.length === 1 ? left[0]?.id : undefined;
     if (!pinned && g.overdue.length + g.today.length + g.upcoming.length === 0) {
-      return card(<Empty kind="inbox" text={t(`empty.${view}`)} />);
+      return card(
+        <Empty kind="inbox" text={t(`empty.${view}`)} {...(view === 'today' && { onAdd })} />,
+      );
     }
     return card(
       <>
@@ -184,6 +189,7 @@ export function TaskList({
             text={t(
               `empty.${selectedListId(view) !== undefined ? 'list' : (view as 'main' | 'starred' | 'search')}`,
             )}
+            {...(view !== 'starred' && view !== 'search' && { onAdd })}
           />
         ) : open.length > 0 ? (
           canSort ? (
@@ -207,15 +213,5 @@ export function TaskList({
         </details>
       )}
     </>
-  );
-}
-
-function Empty({ kind, text, sub }: { kind: IllustrationName; text: string; sub?: string }) {
-  return (
-    <div className={kind === 'done' ? 'empty cleared' : 'empty'}>
-      <Illustration name={kind} />
-      <p className={sub ? 'empty-title' : undefined}>{text}</p>
-      {sub && <p>{sub}</p>}
-    </div>
   );
 }

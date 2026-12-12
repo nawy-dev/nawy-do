@@ -294,6 +294,49 @@
   text-align: center;
   padding: 2rem 0;
 }
+.empty button {
+  margin-block-start: 0.5rem;
+}
+/* The card while the database opens: grey rows where the tasks will be. */
+.skeleton {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  list-style: none;
+}
+.skeleton li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 64px;
+  padding-inline: 0.25rem;
+}
+.sk-dot,
+.sk-line {
+  background: var(--line);
+  border-radius: 9999px;
+  animation: sk-pulse 1.4s ease-in-out infinite;
+}
+.sk-dot {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+.sk-line {
+  block-size: 14px;
+}
+@keyframes sk-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-dot,
+  .sk-line {
+    animation: none;
+  }
+}
 
 /* ---------- re-ordering ---------- */
 .grip {
