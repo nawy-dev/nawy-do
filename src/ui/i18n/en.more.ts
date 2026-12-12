@@ -142,4 +142,8 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'snooze.tonight': 'Tonight',
   'snooze.tomorrow': 'Tomorrow',
   'snooze.nextWeek': 'Next week',
+  'drawer.font': 'Text size',
+  'font.normal': 'Normal',
+  'font.large': 'Large',
+  'font.larger': 'Larger',
 };
