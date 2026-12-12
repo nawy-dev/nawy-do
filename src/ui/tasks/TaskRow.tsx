@@ -1,10 +1,17 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
 import { dueState, stepProgress, type Task } from '@/core/model';
 import { cheer } from '../celebrate';
 import { formatDue, formatTime } from '../i18n/format';
 import { useI18n } from '../i18n';
 import { repeatLabel } from '../i18n/repeatLabel';
-import { CalendarIcon, ChecklistIcon, GripIcon, RepeatIcon, StarIcon } from '../primitives';
+import {
+  CalendarIcon,
+  ChecklistIcon,
+  GripIcon,
+  MoreIcon,
+  RepeatIcon,
+  StarIcon,
+} from '../primitives';
 import type { SortState } from '../sortable';
 import { useLongPress } from './useLongPress';
 
@@ -20,6 +27,8 @@ interface Props {
   sort?: SortState;
   /** Selection mode: the row is picked instead of completed, starred or opened. */
   pick?: { on: boolean; onToggle: () => void };
+  /** The row's quick-action menu was asked for (right click, Menu key or «⋯»), at this place. */
+  onMenu?: ((task: Task, x: number, y: number) => void) | undefined;
   /** Its details are open beside the list. */
   open?: boolean;
   /** The last open task the view shows: finishing it clears the view, which earns the big moment. */
@@ -40,6 +49,7 @@ export function TaskRow({
   onLongPress,
   sort,
   pick,
+  onMenu,
   open,
   last,
 }: Props) {
@@ -68,6 +78,16 @@ export function TaskRow({
     timer.current = window.setTimeout(() => onToggle(task), LEAVE_MS);
   };
   const press = useLongPress(onLongPress && !pick ? () => onLongPress(task) : undefined);
+  // A right click or the Menu key opens the quick-action menu; a touch long press is selection's.
+  const contextMenu = (e: MouseEvent<HTMLElement>) => {
+    const touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch';
+    if (!onMenu || pick || touch) return press.onContextMenu(e);
+    e.preventDefault();
+    // The Menu key reports no pointer position: open under the focused part of the row.
+    const box = (e.target as Element).getBoundingClientRect();
+    const keyboard = e.clientX === 0 && e.clientY === 0;
+    onMenu(task, keyboard ? box.left + 16 : e.clientX, keyboard ? box.bottom : e.clientY);
+  };
   return (
     <li
       ref={sort?.rowRef}
@@ -83,7 +103,7 @@ export function TaskRow({
         .filter(Boolean)
         .join(' ')}
     >
-      <div className="row-slide" {...press}>
+      <div className="row-slide" {...press} onContextMenu={contextMenu}>
         {pick ? (
           <label className="hit">
             <input
@@ -144,6 +164,20 @@ export function TaskRow({
             </span>
           )}
         </button>
+        {onMenu && !pick && (
+          <button
+            type="button"
+            className="row-more"
+            aria-haspopup="menu"
+            aria-label={t('row.more', { title: task.title })}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              onMenu(task, r.left, r.bottom);
+            }}
+          >
+            <MoreIcon />
+          </button>
+        )}
         {!pick && (
           <button
             type="button"

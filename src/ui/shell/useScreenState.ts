@@ -26,6 +26,8 @@ export function useScreenState(startAdding = false, addRequest = 0) {
   }, [addRequest]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  /** A task's quick-action menu: which task, and where on the screen it opened. */
+  const [rowMenu, setRowMenu] = useState<{ taskId: string; x: number; y: number } | null>(null);
   // `null` is off. While on, results come from ALL tasks, not just the current view.
   const [query, setQuery] = useState<string | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
@@ -61,6 +63,8 @@ export function useScreenState(startAdding = false, addRequest = 0) {
     setMenuOpen,
     paletteOpen,
     setPaletteOpen,
+    rowMenu,
+    setRowMenu,
     query,
     searching: query !== null && query.trim() !== '',
     picked,

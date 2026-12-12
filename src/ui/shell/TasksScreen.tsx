@@ -144,6 +144,7 @@ export function TasksScreen(p: TasksScreenProps) {
               onPick={ui.pick}
               header={header}
               openId={editing?.id}
+              onMenu={(task, x, y) => ui.setRowMenu({ taskId: task.id, x, y })}
             />
           )}
         </div>

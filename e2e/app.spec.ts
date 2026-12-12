@@ -277,6 +277,25 @@ test('Ctrl+K opens the command palette: type, Enter, and the task opens', async 
   await expect(page.getByRole('heading', { name: 'مهمة للوحة الأوامر' })).toBeVisible();
 });
 
+test('a right click on a row opens its menu; a pick works and Escape closes it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await add(page, 'مهمة بالقايمة');
+  await page.getByRole('button', { name: 'تفاصيل: مهمة بالقايمة' }).click({ button: 'right' });
+  const menu = page.getByRole('menu', { name: 'مهمة بالقايمة' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('menuitem', { name: 'فتح التفاصيل' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'تفاصيل: مهمة بالقايمة' }).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'تمييز بنجمة' }).click();
+  await expect(page.getByRole('button', { name: 'تمييز: مهمة بالقايمة' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
 test('a long press on a row starts selection with it picked', async ({ page }) => {
   await add(page, 'ضغطة طويلة');
   await add(page, 'نية تانية');
