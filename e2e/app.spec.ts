@@ -605,3 +605,14 @@ test('swiping the side menu towards its edge closes it; the other way does not',
   await swipe(200);
   await expect(page.getByRole('dialog')).toBeHidden();
 });
+
+test('the phone app bar searches every list; the wide layout leaves it to the title bar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await add(page, 'مهمة للبحث');
+  await page.getByRole('button', { name: 'بحث في كل النوايا' }).click();
+  await expect(page.getByLabel('كلمة البحث')).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByRole('button', { name: 'بحث في كل النوايا' })).toBeHidden();
+});
