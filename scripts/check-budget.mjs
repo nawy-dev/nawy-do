@@ -25,7 +25,11 @@ import { join } from 'node:path';
 // confetti, 1.7 kB gzip): it counts in `js`, not in `critical`. What it leaves in the first bundle
 // is small (the side-menu switch, the row's tick, the loader and some text): `critical` went from
 // 159.1 to 159.7 kB and stays at 160. `js` went from 182.9 to 185.2 kB, so its limit goes to 186.
-const BUDGET_KB = { critical: 160, js: 186, css: 9, total: 198 };
+// The wide-screen round (ADR 0059–0061: details pane, command palette, row menu) adds two lazy
+// chunks (the palette and the row menu, ~3 kB gzip together, loaded on first use) and ~0.5 kB of
+// styles: `js` went from 185.2 to 187.0 kB and `css` from 8.4 to 8.9 kB, `critical` did not grow
+// (159.1). js goes to 190, css to 9.5 and total to 202 on purpose.
+const BUDGET_KB = { critical: 160, js: 190, css: 9.5, total: 202 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {
