@@ -150,4 +150,10 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'header.search': 'Search all tasks',
   'card.more': 'More actions',
   'card.less': 'Fewer actions',
+  'drawer.accent': 'Accent colour',
+  'accent.blue': 'Blue',
+  'accent.green': 'Green',
+  'accent.purple': 'Purple',
+  'accent.teal': 'Teal',
+  'accent.rose': 'Rose',
 };

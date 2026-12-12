@@ -146,4 +146,10 @@ export const arMore = {
   'header.search': 'بحث في كل النوايا',
   'card.more': 'إجراءات أكتر',
   'card.less': 'إجراءات أقل',
+  'drawer.accent': 'لون التطبيق',
+  'accent.blue': 'أزرق',
+  'accent.green': 'أخضر',
+  'accent.purple': 'بنفسجي',
+  'accent.teal': 'تركواز',
+  'accent.rose': 'وردي',
 } as const;
