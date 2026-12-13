@@ -8,7 +8,6 @@ import {
   tasksIn,
 } from '@/core/model';
 import { useI18n } from '../i18n';
-import { IconButton, MenuIcon } from '../primitives';
 import { AddButton, AddSheet, TaskList as Tasks } from '../tasks';
 import '../styles/index.css';
 import { ClearDoneSheet } from './ClearDoneSheet';
@@ -22,6 +21,7 @@ import { Notices } from './Notices';
 import { TaskSheets } from './TaskSheets';
 import { ListSheets } from './ListSheets';
 import { Nav, navOrder } from './Nav';
+import { ShellHeader } from './ShellHeader';
 import { TitleBar } from './TitleBar';
 import type { TasksScreenProps } from './types';
 import { usePageSwipe } from './usePageSwipe';
@@ -45,6 +45,11 @@ export function TasksScreen(p: TasksScreenProps) {
     ? list.name
     : t(`view.${selection as 'main' | 'today' | 'starred' | 'scheduled'}`);
 
+  const counts = countsFor(p.tasks, p.lists, p.today);
+  const openView = (view: typeof selection) => {
+    ui.reset();
+    p.onSelect(view);
+  };
   const openData = () => {
     p.data.onOpen();
     ui.setDataOpen(true);
@@ -92,24 +97,21 @@ export function TasksScreen(p: TasksScreenProps) {
 
   return (
     <div className="shell">
-      <header className="side-head">
-        <IconButton
-          label={t('menu.drawer')}
-          aria-haspopup="dialog"
-          onClick={() => ui.setMenuOpen(true)}
-        >
-          <MenuIcon />
-        </IconButton>
-        <p className="brand">{t('app.name')}</p>
-      </header>
+      <ShellHeader
+        onMenu={() => ui.setMenuOpen(true)}
+        onSearch={ui.toggleSearch}
+        searchOn={ui.query !== null}
+        today={{
+          count: counts.today,
+          shown: selection === 'today',
+          onOpen: () => openView('today'),
+        }}
+      />
       <Nav
         selection={selection}
-        counts={countsFor(p.tasks, p.lists, p.today)}
+        counts={counts}
         lists={p.lists}
-        onSelect={(s) => {
-          ui.reset();
-          p.onSelect(s);
-        }}
+        onSelect={openView}
         onNewList={() => ui.setSheet({ mode: 'create' })}
       />
       <main className="main" ref={main}>

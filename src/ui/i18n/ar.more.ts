@@ -142,4 +142,6 @@ export const arMore = {
   'font.normal': 'عادي',
   'font.large': 'كبير',
   'font.larger': 'أكبر',
+  'header.today': 'نوايا اليوم: {n}',
+  'header.search': 'بحث في كل النوايا',
 } as const;
