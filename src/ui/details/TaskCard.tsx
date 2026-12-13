@@ -7,6 +7,7 @@ import {
   type TaskList,
   type TaskPatch,
 } from '@/core/model';
+import { tick } from '../haptics';
 import { useI18n } from '../i18n';
 import { repeatLabel } from '../i18n/repeatLabel';
 import { formatDue, formatTime } from '../i18n/format';
@@ -80,7 +81,10 @@ export function TaskCard({
           className={task.starred ? 'star on' : 'star'}
           aria-label={t('details.starred')}
           aria-pressed={task.starred}
-          onClick={() => onSave({ starred: !task.starred })}
+          onClick={() => {
+            tick();
+            onSave({ starred: !task.starred });
+          }}
         >
           <StarIcon on={task.starred} />
         </button>

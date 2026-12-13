@@ -641,3 +641,28 @@ body:has([data-drop-over]) .row.dragging {
     animation: none;
   }
 }
+
+/* Pressed feedback on touch: the row dims under a finger on its body, and the small targets (star,
+   circle) give a little. Movement only where the person has not asked for less of it. */
+.row-slide:has(.body:active) {
+  background: var(--hover);
+}
+.star:active,
+.hit:active {
+  background: var(--hover);
+}
+.hit:active {
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star,
+  .circle {
+    transition: transform 0.12s ease-out;
+  }
+  .star:active {
+    transform: scale(0.85);
+  }
+  .hit:active .circle {
+    transform: scale(0.88);
+  }
+}

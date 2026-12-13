@@ -14,6 +14,7 @@ import {
 } from '../primitives';
 import type { SortState } from '../sortable';
 import { useLongPress } from './useLongPress';
+import { tick } from '../haptics';
 
 interface Props {
   task: Task;
@@ -110,7 +111,10 @@ export function TaskRow({
               type="checkbox"
               className="circle pick"
               checked={pick.on}
-              onChange={pick.onToggle}
+              onChange={() => {
+                tick();
+                pick.onToggle();
+              }}
               aria-label={t('row.select', { title: task.title })}
             />
           </label>
@@ -134,7 +138,12 @@ export function TaskRow({
           type="button"
           className="body"
           aria-label={t('row.details', { title: task.title })}
-          onClick={() => (pick ? pick.onToggle() : onOpen(task))}
+          onClick={() => {
+            if (pick) {
+              tick();
+              pick.onToggle();
+            } else onOpen(task);
+          }}
         >
           <span className="title">
             {leaving ? <span className="strike">{task.title}</span> : task.title}
@@ -184,7 +193,10 @@ export function TaskRow({
             className={task.starred ? 'star on' : 'star'}
             aria-label={t('row.star', { title: task.title })}
             aria-pressed={task.starred}
-            onClick={() => onStar(task)}
+            onClick={() => {
+              tick();
+              onStar(task);
+            }}
           >
             <StarIcon on={task.starred} />
           </button>
