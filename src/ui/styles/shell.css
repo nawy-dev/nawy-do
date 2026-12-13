@@ -627,6 +627,8 @@ html {
   .quick {
     display: none;
   }
+}
+
 /* Accent swatches: mid-tone fills that read on light and dark; the ring marks the chosen one. */
 .swatches {
   display: flex;
