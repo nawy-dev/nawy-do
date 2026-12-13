@@ -55,6 +55,8 @@ body {
   }
   button {
     cursor: pointer;
+    /* Taps act at once: no double-tap-to-zoom wait on a control. */
+    touch-action: manipulation;
     /* No grey square flash on tap (Android); each control draws its own pressed state. */
     -webkit-tap-highlight-color: transparent;
   }
