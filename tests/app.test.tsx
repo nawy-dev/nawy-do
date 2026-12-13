@@ -67,6 +67,7 @@ describe('App', () => {
     render(<App db={db} now={now} today={today} />);
     await addIntention('كتاب');
     fireEvent.click(screen.getByText('كتاب'));
+    fireEvent.click(await screen.findByRole('button', { name: 'إجراءات أكتر' }));
     fireEvent.click(await screen.findByRole('button', { name: 'تكرار النية' }));
     await waitFor(() => expect(screen.getAllByText('كتاب')).toHaveLength(2));
   });
@@ -344,6 +345,7 @@ describe('update banner', () => {
     await screen.findByText(/مفيش نوايا/);
     await addIntention('هتتحذف');
     fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: هتتحذف' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'إجراءات أكتر' }));
     fireEvent.click(await screen.findByRole('button', { name: 'حذف' }));
     fireEvent.click(await screen.findByRole('button', { name: 'تأكيد الحذف' }));
     await waitFor(() => expect(screen.queryByText('هتتحذف')).toBeNull());
@@ -377,6 +379,7 @@ describe('update banner', () => {
     await addIntention('هتتأرشف');
     await addIntention('هتفضل');
     fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: هتتأرشف' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'إجراءات أكتر' }));
     fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
     await waitFor(() => expect(screen.queryByText('هتتأرشف')).toBeNull());
     expect(screen.getByRole('button', { name: 'تفاصيل: هتفضل' })).toBeTruthy();
@@ -395,6 +398,7 @@ describe('update banner', () => {
     await addIntention('مخبية');
     await addIntention('مخبية ظاهرة');
     fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: مخبية' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'إجراءات أكتر' }));
     fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
     await waitFor(() => expect(screen.queryByText('مخبية')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'بحث' }));
@@ -424,6 +428,7 @@ describe('update banner', () => {
     await screen.findByText(/مفيش نوايا/);
     await addIntention('للسلة');
     fireEvent.click(screen.getByRole('button', { name: 'تفاصيل: للسلة' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'إجراءات أكتر' }));
     fireEvent.click(await screen.findByRole('button', { name: 'أرشفة' }));
     await waitFor(() => expect(screen.queryByText('للسلة')).toBeNull());
     chooseFromDrawer(/الأرشيف/);

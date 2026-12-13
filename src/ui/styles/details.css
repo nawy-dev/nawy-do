@@ -626,3 +626,8 @@ kbd {
   margin: 1rem 0.75rem;
   color: var(--muted);
 }
+
+/* «More» on a phone: the chevron turns over once the rest of the actions are showing. */
+.card-actions .more-tile[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}

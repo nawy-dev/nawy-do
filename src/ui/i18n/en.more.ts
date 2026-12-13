@@ -148,4 +148,6 @@ export const enMore: Record<keyof typeof arMore, string> = {
   'font.larger': 'Larger',
   'header.today': 'Today: {n} open',
   'header.search': 'Search all tasks',
+  'card.more': 'More actions',
+  'card.less': 'Fewer actions',
 };

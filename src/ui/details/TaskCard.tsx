@@ -10,23 +10,9 @@ import {
 import { useI18n } from '../i18n';
 import { repeatLabel } from '../i18n/repeatLabel';
 import { formatDue, formatTime } from '../i18n/format';
-import {
-  ArchiveIcon,
-  CalendarIcon,
-  CloseIcon,
-  CopyIcon,
-  DuplicateIcon,
-  EditIcon,
-  IconButton,
-  ListIcon,
-  RepeatIcon,
-  ShareIcon,
-  StarIcon,
-  TodayIcon,
-  TrashIcon,
-} from '../primitives';
+import { CalendarIcon, CloseIcon, IconButton, ListIcon, StarIcon } from '../primitives';
 import { Sheet } from '../sheet';
-import { ConfirmDelete } from './ConfirmDelete';
+import { CardActions, type Note } from './CardActions';
 import { SnoozeRow } from './SnoozeRow';
 import { taskText } from './taskText';
 
@@ -54,14 +40,6 @@ interface Props {
   onShareImage: () => Promise<ShareImageResult>;
 }
 
-type Note = 'card.copied' | 'card.imageShared' | 'card.imageSaved' | 'card.imageFailed';
-const IMAGE_NOTE: Record<ShareImageResult, Note | null> = {
-  shared: 'card.imageShared',
-  saved: 'card.imageSaved',
-  failed: 'card.imageFailed',
-  cancelled: null,
-};
-
 /**
  * What a tap on a task opens: the task as it is, with quick actions (edit, copy, share, delete).
  * Only the star and the steps can be changed here; everything else is behind «Edit».
@@ -86,7 +64,6 @@ export function TaskCard({
   const i18n = useI18n();
   const { t } = i18n;
   const [note, setNote] = useState<Note | null>(null);
-  const [confirming, setConfirming] = useState(false);
   const listId = listOf(task, lists);
   const skip = skipPatch(task, today);
   const list = lists.find((l) => l.id === listId);
@@ -164,70 +141,23 @@ export function TaskCard({
         </ul>
       )}
 
-      {confirming ? (
-        <ConfirmDelete onConfirm={onRemove} onCancel={() => setConfirming(false)} />
-      ) : (
-        <div className="card-actions" role="group" aria-label={t('card.actions')}>
-          <button type="button" onClick={onEdit}>
-            <EditIcon />
-            {t('card.edit')}
-          </button>
-          <button type="button" onClick={onDuplicate}>
-            <DuplicateIcon />
-            {t('card.duplicate')}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              void onCopy(text()).then((ok) => {
-                setNote(ok ? 'card.copied' : null);
-              })
-            }
-          >
-            <CopyIcon />
-            {t('card.copy')}
-          </button>
-          {skip && (
-            <button type="button" onClick={() => onSave(skip)}>
-              <RepeatIcon />
-              {t('card.skip')}
-            </button>
-          )}
-          {task.due && (
-            <button type="button" onClick={onCalendar}>
-              <CalendarIcon />
-              {t('card.calendar')}
-            </button>
-          )}
-          {onShare && (
-            <button type="button" onClick={() => void onShare(task.title, text())}>
-              <ShareIcon />
-              {t('card.share')}
-            </button>
-          )}
-          {task.status === 'open' && (
-            <button type="button" onClick={onIntention}>
-              <TodayIcon />
-              {t(task.intendedOn === today ? 'card.intentionOff' : 'card.intention')}
-            </button>
-          )}
-          <button type="button" onClick={onArchive}>
-            <ArchiveIcon />
-            {t('card.archive')}
-          </button>
-          <button
-            type="button"
-            onClick={() => void onShareImage().then((r) => setNote(IMAGE_NOTE[r]))}
-          >
-            <ShareIcon />
-            {t('card.shareImage')}
-          </button>
-          <button type="button" className="danger" onClick={() => setConfirming(true)}>
-            <TrashIcon />
-            {t('card.delete')}
-          </button>
-        </div>
-      )}
+      <CardActions
+        task={task}
+        today={today}
+        skip={skip}
+        text={text}
+        onEdit={onEdit}
+        onDuplicate={onDuplicate}
+        onArchive={onArchive}
+        onIntention={onIntention}
+        onRemove={onRemove}
+        onCalendar={onCalendar}
+        onShare={onShare}
+        onShareImage={onShareImage}
+        onCopy={onCopy}
+        onSave={onSave}
+        onNote={setNote}
+      />
       <p className="hint" role="status">
         {note ? t(note) : ''}
       </p>
