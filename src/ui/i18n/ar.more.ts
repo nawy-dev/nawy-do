@@ -144,4 +144,6 @@ export const arMore = {
   'font.larger': 'أكبر',
   'header.today': 'نوايا اليوم: {n}',
   'header.search': 'بحث في كل النوايا',
+  'card.more': 'إجراءات أكتر',
+  'card.less': 'إجراءات أقل',
 } as const;
