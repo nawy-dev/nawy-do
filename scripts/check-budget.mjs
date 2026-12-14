@@ -29,7 +29,13 @@ import { join } from 'node:path';
 // chunks (the palette and the row menu, ~3 kB gzip together, loaded on first use) and ~0.5 kB of
 // styles: `js` went from 185.2 to 187.0 kB and `css` from 8.4 to 8.9 kB, `critical` did not grow
 // (159.1). js goes to 190, css to 9.5 and total to 202 on purpose.
-const BUDGET_KB = { critical: 160, js: 190, css: 9.5, total: 202 };
+// The phone round (ADR 0064–0068: text size, accent colour, app bar, collapsible card actions, touch
+// feel) is small code in the first screen (the settings pickers live in the side menu, the app bar and
+// the card actions are on the first screen) plus ~0.7 kB of styles: `critical` went from ~159.9 to
+// 160.2 kB and `css` from ~9.4 to 9.6 kB, `js` 188.1 and `total` 199.2 stay under their limits.
+// critical goes to 161 and css to 10 on purpose. Next saving: the settings pickers could load with
+// the side menu instead of the first bundle.
+const BUDGET_KB = { critical: 161, js: 190, css: 10, total: 202 };
 const dir = 'dist/assets';
 const sizes = { js: 0, css: 0 };
 for (const file of readdirSync(dir)) {
